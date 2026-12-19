@@ -35,8 +35,8 @@ const href = (link: string) => (/^(https?:|#)/.test(link) ? link : withBase(link
           <a v-for="a in hero.actions" :key="a.link" :class="['btn', { primary: a.primary }]" :href="href(a.link)">{{ a.text }}</a>
         </div>
         <p v-if="hero.fine" class="fine" v-html="hero.fine"></p>
-        <Shot k="hero" :alt="hero.alt" />
       </div>
+      <div class="wide"><Shot k="hero" :alt="hero.alt" /></div>
     </section>
 
     <div class="wrap">

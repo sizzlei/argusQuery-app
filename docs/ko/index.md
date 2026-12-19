@@ -124,7 +124,7 @@ MySQL 8.0 · PostgreSQL 16 · Oracle 19c와 Oracle Database Free 23 · Amazon Do
 
 ## <span class="n">3</span> 연결 {#connect}
 
-<Shot k="connection" alt="수동 연결 등록 창. 엔진 · 이름 · 호스트 · 포트 · 계정 · 환경 라벨 칸이 있다." />
+<Shot k="labels" alt="설정의 환경 라벨 목록과, 라벨 색으로 윗선이 칠해진 편집기 탭." />
 
 연결 정의는 이 PC에만 저장하고 서버와 동기화하지 않습니다. 비밀번호는 연결 정의 파일에 들어가지 않습니다.
 
@@ -137,7 +137,7 @@ MySQL 8.0 · PostgreSQL 16 · Oracle 19c와 Oracle Database Free 23 · Amazon Do
 
 ## <span class="n">4</span> 문장 실행과 커밋 {#run}
 
-<Shot k="transactions" alt="AutoCommit을 끈 탭. 툴바에 미커밋 목록과 커밋 · 롤백 단추가 보인다." />
+<Shot k="transactions" alt="AutoCommit을 끈 탭의 툴바. 미커밋 단추와 그 목록, 커밋 · 롤백 단추가 보인다." />
 
 | 하고 싶은 것 | 방법 |
 | --- | --- |
@@ -177,7 +177,7 @@ DB가 돌려준 값을 바꾸지 않습니다. 천 단위 쉼표 · 반올림 ·
 
 ## <span class="n">7</span> 진단 {#diagnose}
 
-<Shot k="diagnose" alt="오른쪽 진단 드로어에 실행계획이 트리로 펼쳐진 화면." />
+<Shot k="plan" alt="오른쪽 진단 드로어에 실행계획이 트리로 펼쳐진 화면." />
 
 실행계획 · 세션 · 데드락은 결과 패널이 아니라 오른쪽 **진단 드로어**에 기능별 탭으로 엽니다. 실행계획은 툴바 단추나 `⌥⌘E` · `Ctrl+Alt+E`.
 
@@ -187,6 +187,8 @@ DB가 돌려준 값을 바꾸지 않습니다. 천 단위 쉼표 · 반올림 ·
 | PostgreSQL | `EXPLAIN`(`ANALYZE` · `BUFFERS`) | 서버 로그를 붙여 넣어 봄 |
 | Oracle | `EXPLAIN PLAN` | 서버 로그를 붙여 넣어 봄 |
 | DocumentDB | `explain()` — `queryPlanner` · `executionStats` | — |
+
+<Shot k="deadlock" alt="진단 드로어의 데드락 탭. 두 트랜잭션과 잡은 락 · 기다린 락이 보인다." />
 
 - 실제로 실행하는 `ANALYZE`는 롤백으로 감싸 데이터를 남기지 않습니다.
 - **세션** 탭에서 세션과 락 대기 체인을 보고, 세션이나 문장을 `KILL` · `KILL QUERY`로 끊습니다. Amazon RDS for Oracle처럼 권한이 없으면 `rdsadmin` 패키지로 다시 시도합니다.
@@ -210,7 +212,7 @@ db.products.find({ category: "fruit" }, { name: 1, price: 1 }).sort({ price: -1 
 
 ## <span class="n">9</span> 비밀번호와 툴 잠금 {#security}
 
-<Shot k="security" alt="잠금 화면. 마스터 비밀번호를 넣는 칸이 있다." />
+<Shot k="unlock" alt="앱을 시작할 때의 잠금 해제 화면. 마스터 비밀번호 칸이 있다." />
 
 - **비밀번호 저장**을 켠 연결만 마스터 비밀번호로 암호화해 이 PC에 둡니다. 끄면 접속할 때마다 묻고, 끊거나 앱을 끄면 지웁니다.
 - 입력이 없으면 **15분**(5~240분으로 바꿈) 뒤 앱 전체가 잠깁니다. OS 화면이 잠기거나 절전해도 잠기고, `⌃⌘L` · `Ctrl+Alt+L`로 바로 잠글 수 있습니다.

@@ -109,16 +109,20 @@
 .aq-hero .btn.primary { background: var(--aq-primary); border-color: var(--aq-primary); color: #fff; }
 .aq-hero .fine { max-width: 46rem; margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--aq-dim); }
 .aq-hero .fine a { color: var(--vp-c-brand-1); }
-.aq-hero .aq-shot { margin-top: 48px; }
+/* The hero shot is wider than the text (about 1200, DSN-R36 ③). */
+.aq-hero .wide { max-width: 1248px; margin: 48px auto 0; padding: 0 24px; }
+.aq-hero .wide .aq-shot { margin: 0 auto; }
 
-/* Screenshots (Shot.vue) */
+/* Screenshots (Shot.vue): app content only, 1px border, radius 10, no
+   shadow (DSN-R36 ③). A cropped shot keeps its own width (`w`) and is never
+   stretched; it shrinks only to the column width. */
 .aq-shot {
+  max-width: 100%;
   margin: 24px 0;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--aq-line);
-  background: var(--aq-code-bg);
-  box-shadow: 0 24px 60px -30px rgba(20, 23, 28, 0.55);
+  background: var(--aq-band);
 }
 .aq-shot img { display: block; width: 100%; height: auto; margin: 0; }
 .aq-shot.pending {
@@ -201,7 +205,7 @@ html:not(.dark) .aq-shot .only-dark { display: none; }
   .aq-hero { padding: 28px 0 32px; }
   .aq-hero .mark { width: 72px; height: 72px; margin-bottom: 20px; }
   .aq-hero .lede { font-size: 17px; }
-  .aq-hero .aq-shot { margin-top: 32px; }
+  .aq-hero .wide { margin-top: 32px; }
   .aq-body.vp-doc h2 { margin-top: 48px; padding-top: 32px; font-size: 24px; }
   .aq-body .aq-toc { padding: 16px; }
 }

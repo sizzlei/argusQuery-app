@@ -124,7 +124,7 @@ Connections with an environment label show the label color on the tab’s top ed
 
 ## <span class="n">3</span> Connections {#connect}
 
-<Shot k="connection" alt="The manual connection form with engine, name, host, port, account and environment label fields." />
+<Shot k="labels" alt="The environment label list in Settings, and editor tabs whose top edge carries the label color." />
 
 Connection definitions are saved on this computer only and never synced to a server. Passwords are never written to the definition file.
 
@@ -137,7 +137,7 @@ More: [Add a manual connection](./connections/manual-connection.md) · [Environm
 
 ## <span class="n">4</span> Running and committing {#run}
 
-<Shot k="transactions" alt="A tab with AutoCommit off: the uncommitted list and Commit and Roll back buttons in the toolbar." />
+<Shot k="transactions" alt="The toolbar of a tab with AutoCommit off: the Uncommitted button with its list, and Commit and Roll back." />
 
 | To | Do |
 | --- | --- |
@@ -177,7 +177,7 @@ Expand a connection in **My connections** to see tables, views, indexes, procedu
 
 ## <span class="n">7</span> Diagnostics {#diagnose}
 
-<Shot k="diagnose" alt="The diagnostics drawer on the right with a plan shown as a tree." />
+<Shot k="plan" alt="The diagnostics drawer on the right with a plan shown as a tree." />
 
 Plans, sessions and deadlocks open in the **diagnostics drawer** on the right, one tab each — not in the result panel. Explain with the toolbar button or `⌥⌘E` · `Ctrl+Alt+E`.
 
@@ -187,6 +187,8 @@ Plans, sessions and deadlocks open in the **diagnostics drawer** on the right, o
 | PostgreSQL | `EXPLAIN` (`ANALYZE` · `BUFFERS`) | Paste the server log |
 | Oracle | `EXPLAIN PLAN` | Paste the server log |
 | DocumentDB | `explain()` — `queryPlanner` · `executionStats` | — |
+
+<Shot k="deadlock" alt="The deadlock tab of the diagnostics drawer: two transactions with the locks they held and waited for." />
 
 - `ANALYZE`, which really executes, is wrapped in a rollback so no data is left changed.
 - The **Sessions** tab shows sessions and lock-wait chains; end a session or a query with `KILL` · `KILL QUERY`. Without the privilege, as on Amazon RDS for Oracle, the app retries through the `rdsadmin` package.
@@ -210,7 +212,7 @@ More: [Running DocumentDB](./running/documentdb.md)
 
 ## <span class="n">9</span> Passwords and app lock {#security}
 
-<Shot k="security" alt="The lock screen with a field for the master password." />
+<Shot k="unlock" alt="The unlock screen at start, with a field for the master password." />
 
 - Only connections with **Save password** on keep their password on this computer, encrypted with the master password. Otherwise you are asked on each connect, and the password is dropped when you disconnect or quit.
 - After **15 minutes** without input (5–240 minutes in Settings) the whole app locks. It also locks when the OS screen locks or sleeps, and `⌃⌘L` · `Ctrl+Alt+L` locks it right away.
