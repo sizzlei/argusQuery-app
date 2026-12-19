@@ -22,8 +22,8 @@ hero:
 ---
 
 <nav class="aq-toc" aria-label="On this page">
-<a href="#require"><span class="n">!</span>Requirements</a>
-<a href="#features"><span class="n">★</span>Main features</a>
+<a href="#require">Requirements</a>
+<a href="#features">Main features</a>
 <a href="#start"><span class="n">1</span>Getting started</a>
 <a href="#screen"><span class="n">2</span>The window</a>
 <a href="#connect"><span class="n">3</span>Connections</a>
@@ -35,10 +35,10 @@ hero:
 <a href="#security"><span class="n">9</span>Passwords and app lock</a>
 <a href="#trouble"><span class="n">10</span>Troubleshooting</a>
 <a href="#keys"><span class="n">11</span>Shortcuts and where data lives</a>
-<a href="./guide"><span class="n">→</span>All docs</a>
+<a href="./guide">All docs</a>
 </nav>
 
-## <span class="n">!</span> Requirements {#require}
+## Requirements {#require}
 
 There is no installer: unzip and run. Check these six things first.
 
@@ -68,7 +68,7 @@ Nothing. Oracle connects without an Oracle Client.
 
 **With production databases** — the app does not block production connections; it marks them with color. Use environment labels, the read-only option and properly scoped accounts together.
 
-## <span class="n">★</span> Main features {#features}
+## Main features {#features}
 
 <div class="aq-cards">
 <a class="card" href="#connect"><span class="tag">Connect</span><b>Four engines, one window</b><span>Pick MySQL, PostgreSQL, Oracle or DocumentDB per tab. Completion comes from the connected database’s catalog.</span></a>
@@ -97,6 +97,8 @@ Download the zip for your system from [Releases](https://github.com/sizzlei/argu
 | --- | --- | --- |
 | macOS | `ArgusQuery-macos-universal.zip` | Move the app to **Applications** and open it. It is not notarized by Apple; if it is blocked, choose **Open Anyway** in **System Settings › Privacy & Security** |
 | Windows | `ArgusQuery-windows-amd64.zip` | Run **ArgusQuery.exe**. If SmartScreen appears, choose **More info → Run anyway** |
+
+Running the app on Windows 10 and 11 has not been checked yet — see [Compatibility](./compatibility.md) for the tested environments.
 
 More: [Install](./getting-started/install.md)
 
@@ -145,7 +147,7 @@ More: [Add a manual connection](./connections/manual-connection.md) · [Environm
 | Run the whole tab in order | **Run script** `⇧⌘Enter` · `Ctrl+Shift+Enter` |
 | Stop a running statement | Toolbar **Cancel** `⌘.` · `Ctrl+.` — MySQL `KILL QUERY`, a PostgreSQL cancel request, an Oracle break |
 
-- **Several statements** run one by one from the top. On an error the run stops and you choose to continue, go to the failed statement, or stop (changeable in Settings).
+- **Several statements** run one by one from the top. On an error the run stops and you choose **Continue with N left**, **Go to the failed statement** or **End** (changeable in Settings).
 - Turn the **AutoCommit** switch off for manual commit. After a write, **Uncommitted N** appears in the toolbar; review the statements, changed rows and elapsed time in its list, then **Commit** or **Roll back**.
 - **Query history** (`⇧⌘H` · `Ctrl+Shift+H`) finds past statements and opens them in a new tab. Result data is not kept.
 
@@ -165,6 +167,8 @@ Values are never changed: no thousands separators, rounding or date localization
 More: [Read results](./results/grid.md) · [Select, copy and cell detail](./results/cell-detail-and-copy.md) · [Export results](./results/export.md)
 
 ## <span class="n">6</span> Object explorer {#objects}
+
+<!-- page note: after DSN-028 (preview-tab marker) is settled and built, match the "once for a preview tab, twice to keep it" sentence below (PG-R07 (c)) -->
 
 <Shot k="objects" alt="A table picked in the object tree, with its columns and indexes in a detail tab." />
 
@@ -230,6 +234,8 @@ More: [Master password and app lock](./connections/passwords.md)
 | Oracle `ORA-12514` | The listener does not know that service name. If you must use a SID, turn on **Connect with SID** |
 | A long wait, then failure | Check host, port, VPN and security groups (connection timeout 10 seconds by default) |
 | A statement is already running on this connection | One statement at a time per connection — wait or **Cancel**, then run again |
+
+<!-- page note: after DEV-067 (a session per tab) passes QA, change the row above to the tab wording and add "AutoCommit and uncommitted work are per tab" to section 4 (PG-R07 (b)) -->
 | Master password wrong several times | After 5 failures you must wait a while. If you forgot it, reset the store |
 
 More: [Troubleshooting](./troubleshooting.md) · [Compatibility](./compatibility.md)

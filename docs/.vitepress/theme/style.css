@@ -88,7 +88,7 @@
   color: var(--aq-ink);
   font-size: clamp(32px, 5vw, 52px);
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 700; /* 700 · 600 exist in all three OS fonts (PG-R06 ①) */
   letter-spacing: -0.03em;
 }
 .aq-hero .lede { max-width: 42rem; margin: 0 0 28px; font-size: 19px; line-height: 1.65; }
@@ -124,6 +124,7 @@
   border: 1px solid var(--aq-line);
   background: var(--aq-band);
 }
+.aq-shot a { display: block; }
 .aq-shot img { display: block; width: 100%; height: auto; margin: 0; }
 .aq-shot.pending {
   aspect-ratio: 16 / 10;
@@ -190,12 +191,15 @@ html:not(.dark) .aq-shot .only-dark { display: none; }
   text-decoration: none;
 }
 .aq-body .aq-cards .card:hover { border-color: var(--vp-c-brand-1); }
-.aq-body .aq-cards .card b { color: var(--aq-ink); font-size: 16px; font-weight: 650; }
-.aq-body .aq-cards .tag { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-size: 12px; font-weight: 600; }
+.aq-body .aq-cards .card b { color: var(--aq-ink); font-size: 16px; font-weight: 600; }
+.aq-body .aq-cards .tag { align-self: flex-start; padding: 1px 8px; border-radius: 4px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-size: 12px; font-weight: 600; }
 
 /* Footer */
 .aq-bottom { margin-top: 80px; border-top: 1px solid var(--aq-line); padding: 36px 0 64px; font-size: 14px; color: var(--aq-dim); }
-.aq-bottom .aq-wordmark { display: inline-block; margin-bottom: 12px; font-size: 16px; }
+/* Flat mark 22 + wordmark 16, gap 8 — same pair as the top bar (DESIGN 1). */
+.aq-bottom .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.aq-bottom .brand img { width: 22px; height: 22px; }
+.aq-bottom .aq-wordmark { font-size: 16px; }
 .aq-bottom .links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 10px; }
 .aq-bottom a { color: var(--vp-c-brand-1); text-decoration: none; }
 .aq-bottom a:hover { text-decoration: underline; }

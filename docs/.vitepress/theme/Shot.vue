@@ -13,8 +13,9 @@ const pending = computed(() => (lang.value.toLowerCase().startsWith('ko') ? '화
 
 <template>
   <figure v-if="s.dark || s.light" class="aq-shot" :style="style">
-    <img v-if="s.dark" :class="{ 'only-dark': s.light }" loading="lazy" :src="withBase('/screens/' + s.dark)" :alt="alt" />
-    <img v-if="s.light" :class="{ 'only-light': s.dark }" loading="lazy" :src="withBase('/screens/' + s.light)" :alt="alt" />
+    <!-- On a narrow screen a shot shrinks below 0.6× (DSN-R36 ⑤ can't hold at 400): the link opens it at full size. -->
+    <a v-if="s.dark" :class="{ 'only-dark': s.light }" :href="withBase('/screens/' + s.dark)" target="_blank" rel="noopener"><img loading="lazy" :src="withBase('/screens/' + s.dark)" :alt="alt" /></a>
+    <a v-if="s.light" :class="{ 'only-light': s.dark }" :href="withBase('/screens/' + s.light)" target="_blank" rel="noopener"><img loading="lazy" :src="withBase('/screens/' + s.light)" :alt="alt" /></a>
   </figure>
   <figure v-else class="aq-shot pending" role="img" :aria-label="pending + ' — ' + alt"><span>{{ pending }}</span></figure>
 </template>

@@ -22,8 +22,8 @@ hero:
 ---
 
 <nav class="aq-toc" aria-label="이 페이지">
-<a href="#require"><span class="n">!</span>시작 조건</a>
-<a href="#features"><span class="n">★</span>주요 기능</a>
+<a href="#require">시작 조건</a>
+<a href="#features">주요 기능</a>
 <a href="#start"><span class="n">1</span>시작하기</a>
 <a href="#screen"><span class="n">2</span>화면 구성</a>
 <a href="#connect"><span class="n">3</span>연결</a>
@@ -35,10 +35,10 @@ hero:
 <a href="#security"><span class="n">9</span>비밀번호와 툴 잠금</a>
 <a href="#trouble"><span class="n">10</span>문제 해결</a>
 <a href="#keys"><span class="n">11</span>단축키와 저장 위치</a>
-<a href="./guide"><span class="n">→</span>설명서 전체</a>
+<a href="./guide">설명서 전체</a>
 </nav>
 
-## <span class="n">!</span> 시작 조건 {#require}
+## 시작 조건 {#require}
 
 설치 프로그램 없이 zip을 풀어 실행합니다. 쓰기 전에 아래 여섯 가지를 확인하세요.
 
@@ -68,7 +68,7 @@ MySQL 8.0 · PostgreSQL 16 · Oracle 19c와 Oracle Database Free 23 · Amazon Do
 
 **운영 DB와 함께 쓸 때** — 앱은 운영 연결을 막지 않고 색으로 알려 줍니다. 환경 라벨 · 읽기 전용 옵션 · 권한 있는 계정을 함께 쓰세요.
 
-## <span class="n">★</span> 주요 기능 {#features}
+## 주요 기능 {#features}
 
 <div class="aq-cards">
 <a class="card" href="#connect"><span class="tag">연결</span><b>네 엔진, 한 창</b><span>MySQL · PostgreSQL · Oracle · DocumentDB를 탭마다 골라 씁니다. 자동완성은 연결된 DB의 카탈로그에서.</span></a>
@@ -97,6 +97,8 @@ MySQL 8.0 · PostgreSQL 16 · Oracle 19c와 Oracle Database Free 23 · Amazon Do
 | --- | --- | --- |
 | macOS | `ArgusQuery-macos-universal.zip` | 앱을 **응용 프로그램** 폴더로 옮겨 엽니다. Apple 공증을 받지 않은 앱이라 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누릅니다 |
 | Windows | `ArgusQuery-windows-amd64.zip` | **ArgusQuery.exe**를 실행합니다. SmartScreen 창이 뜨면 **추가 정보 → 실행**을 누릅니다 |
+
+Windows 10 · 11에서 앱 실행은 아직 확인하지 않았습니다 — 시험한 환경은 [호환성](./compatibility.md)에 있습니다.
 
 자세히: [설치](./getting-started/install.md)
 
@@ -145,7 +147,7 @@ MySQL 8.0 · PostgreSQL 16 · Oracle 19c와 Oracle Database Free 23 · Amazon Do
 | 탭 전체를 차례로 | **스크립트 전체** `⇧⌘Enter` · `Ctrl+Shift+Enter` |
 | 실행 중인 문장 멈추기 | 툴바 **취소** `⌘.` · `Ctrl+.` — MySQL `KILL QUERY` · PostgreSQL 취소 요청 · Oracle break |
 
-- **여러 문장**은 위에서부터 하나씩 실행하고, 오류가 나면 멈춘 뒤 **계속 · 오류 문장으로 가기 · 끝내기** 가운데 고릅니다(설정에서 바꿈).
+- **여러 문장**은 위에서부터 하나씩 실행하고, 오류가 나면 멈춘 뒤 **남은 N개 계속** · **오류 문장으로 가기** · **끝내기** 가운데 고릅니다(설정에서 바꿈).
 - **AutoCommit** 스위치를 끄면 수동 커밋입니다. 쓰기를 실행하면 툴바에 **미커밋 N**이 생기고, 문장 · 바뀐 행 수 · 경과 시간을 목록으로 본 뒤 **커밋**이나 **롤백**을 누릅니다.
 - **쿼리 이력**(`⇧⌘H` · `Ctrl+Shift+H`)에서 지난 문장을 찾아 새 탭에 엽니다. 결과 데이터는 남기지 않습니다.
 
@@ -165,6 +167,8 @@ DB가 돌려준 값을 바꾸지 않습니다. 천 단위 쉼표 · 반올림 ·
 자세히: [결과 보기](./results/grid.md) · [셀 고르기 · 복사 · 셀 상세](./results/cell-detail-and-copy.md) · [결과 내보내기](./results/export.md)
 
 ## <span class="n">6</span> 객체 탐색기 {#objects}
+
+<!-- 페이지 메모: DSN-028(미리 보기 탭 표시) 확정 · 개발 완료 뒤 아래 "한 번 누르면 미리 보기 탭, 두 번 누르면 고정" 문장을 그 표시에 맞춤(PG-R07 (다)) -->
 
 <Shot k="objects" alt="객체 트리에서 고른 테이블의 컬럼 · 인덱스 상세 탭." />
 
@@ -230,6 +234,8 @@ db.products.find({ category: "fruit" }, { name: 1, price: 1 }).sort({ price: -1 
 | Oracle `ORA-12514` | 리스너에 그 서비스명이 없습니다. SID로 붙어야 하면 **SID로 접속**을 켭니다 |
 | 오래 기다리다 실패 | 호스트 · 포트 · VPN · 보안 그룹을 확인합니다(연결 시간 제한 기본 10초) |
 | 이 연결에서 실행 중인 문장이 있다는 안내 | 한 연결은 한 번에 한 문장 — 끝나거나 **취소**한 뒤 다시 실행합니다 |
+
+<!-- 페이지 메모: DEV-067(탭마다 세션) QA 완료 뒤 위 줄을 "이 탭에서 실행 중… | 한 탭은 한 번에 한 문장 — 같은 연결의 다른 탭은 실행할 수 있음"으로, 4절에 "AutoCommit · 미커밋은 탭마다" 한 마디(PG-R07 (나)) -->
 | 마스터 비밀번호를 여러 번 틀림 | 5번 틀리면 잠시 기다려야 합니다. 잊었다면 저장소를 초기화합니다 |
 
 자세히: [문제 해결](./troubleshooting.md) · [호환성](./compatibility.md)

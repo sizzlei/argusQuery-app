@@ -45,7 +45,7 @@ const href = (link: string) => (/^(https?:|#)/.test(link) ? link : withBase(link
 
     <footer class="aq-bottom">
       <div class="wrap">
-        <span class="aq-wordmark">Argus<span class="q">Query</span></span>
+        <div class="brand"><img :src="withBase('/mark.svg')" alt="" width="22" height="22" /><span class="aq-wordmark">Argus<span class="q">Query</span></span></div>
         <nav class="links" :aria-label="f.docs">
           <a :href="withBase(isKo ? '/ko/guide' : '/en/guide')">{{ f.docs }}</a>
           <a :href="`${repo}/releases`">{{ f.download }}</a>
