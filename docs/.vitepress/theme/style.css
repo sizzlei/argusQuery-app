@@ -1,19 +1,53 @@
-/* ArgusQuery look (DESIGN 2절 tokens): accent blue, the app's dark and light
-   surfaces. Only VitePress variables are set — the layout is the default theme. */
+/* ArgusQuery look (DESIGN 1 · 2 · 3): accent blue, the app's dark and light
+   surfaces, system fonts, and the wordmark. Only VitePress variables and the
+   wordmark are set — the layout is the default theme. All values are DESIGN
+   tokens; no new colors. */
+
+/* Wordmark font (SIL OFL 1.1 — fonts/OFL.txt), the same file the app ships. */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/ChakraPetch-700-latin.woff2') format('woff2');
+}
+
 :root {
-  --vp-c-brand-1: #1a5fae;
-  --vp-c-brand-2: #1f6fd1;
-  --vp-c-brand-3: #1f6fd1;
+  --vp-c-brand-1: #1a5fae; /* accent-text */
+  --vp-c-brand-2: #1f6fd1; /* accent */
+  --vp-c-brand-3: #1f6fd1; /* primary */
   --vp-c-brand-soft: rgba(31, 111, 209, 0.12);
   --vp-c-bg-alt: #f3f4f6;
-  --vp-font-family-base: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, 'Segoe UI', sans-serif;
+  /* DESIGN 3: system fonts first — the site ships no text fonts. */
+  --vp-font-family-base: -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', D2Coding, ui-monospace, monospace;
+  --aq-wordmark-strong: #14171c; /* text-strong */
+  --aq-wordmark-accent: #1a5fae; /* accent-text */
 }
 .dark {
-  --vp-c-brand-1: #5aa9ff;
-  --vp-c-brand-2: #3d8bfd;
-  --vp-c-brand-3: #2f6fc4;
+  --vp-c-brand-1: #5aa9ff; /* accent */
+  --vp-c-brand-2: #8cc4ff; /* accent-text (link hover) */
+  --vp-c-brand-3: #2f6fc4; /* primary */
   --vp-c-brand-soft: rgba(90, 169, 255, 0.14);
-  --vp-c-bg: #1e1f22;
-  --vp-c-bg-alt: #18191b;
-  --vp-c-bg-soft: #26282c;
+  --vp-c-bg: #1e1f22; /* bg */
+  --vp-c-bg-alt: #1a1b1e; /* bg-side (sidebar) */
+  --vp-c-bg-soft: #2b2d33; /* bg-hover */
+  --aq-wordmark-strong: #e3e5ea; /* text-strong */
+  --aq-wordmark-accent: #8cc4ff; /* accent-text */
+}
+
+/* Top bar: flat mark 22 + wordmark 16, gap 8 (DESIGN 1). */
+.VPNavBarTitle .logo {
+  height: 22px;
+  margin-right: 8px;
+}
+.aq-wordmark {
+  font-family: 'Chakra Petch', var(--vp-font-family-base);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: var(--aq-wordmark-strong);
+}
+.aq-wordmark .q {
+  color: var(--aq-wordmark-accent);
 }

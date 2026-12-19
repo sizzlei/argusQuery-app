@@ -47,7 +47,7 @@ function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
 const nav = (lang: Lang): DefaultTheme.NavItem[] =>
   lang === 'ko'
     ? [
-        { text: '다운로드', link: `${repo}/releases` },
+        { text: '내려받기', link: `${repo}/releases` },
         { text: '이용 약관', link: `${repo}/blob/main/LICENSE` },
         { text: '제3자 고지', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ]
@@ -81,7 +81,9 @@ export default defineConfig({
   ignoreDeadLinks: held.map((p) => new RegExp(`(^|/)${p.replace(/^.*\//, '').replace(/\.md$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.md)?(#.*)?$`)),
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'mark.svg' }]],
   themeConfig: {
-    logo: '/mark.svg',
+    logo: { src: '/mark.svg', alt: '' },
+    // The wordmark (DESIGN 1: Chakra Petch 700, Argus + accent Query) comes from the theme slot.
+    siteTitle: false,
     socialLinks: [{ icon: 'github', link: repo }],
     footer: {
       message: `<a href="${repo}/blob/main/LICENSE">이용 약관 · Terms of use</a> · <a href="${repo}/blob/main/THIRD_PARTY_NOTICES.md">제3자 고지 · Third-party notices</a>`,
