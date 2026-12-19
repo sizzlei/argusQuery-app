@@ -9,6 +9,8 @@
 //   until its feature is done); held pages go to .vitepress/held.json so the
 //   build doesn't fail on links to them; links to a held page keep only their
 //   text, so the public site has no link to a page it doesn't serve
+// - the drafts' start page index.md becomes guide.md (the docs home); the
+//   site's own index.md of each language is the landing page and is kept
 // - pages of a language that are no longer in the drafts are deleted
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -69,6 +71,14 @@ export function escapeAngles(md) {
     .join('\n');
 }
 
+/** The landing page of each language (site-owned, never from the drafts). */
+const LANDING = 'index.md';
+
+/** Links to the drafts' start page (…/index.md) point at guide.md on the site. */
+export function toGuide(md) {
+  return md.replace(/\]\(((?:\.\.?\/)+)index\.md(#[^)\s]*)?\)/g, '](\$1guide.md\$2)');
+}
+
 let copied = 0;
 for (const lang of ['ko', 'en']) {
   const from = join(src, lang);
@@ -76,13 +86,14 @@ for (const lang of ['ko', 'en']) {
   const keep = new Set();
   for (const page of pages(from)) {
     if (hold.includes(page)) continue;
-    const out = join(to, page);
+    const target = page === 'index.md' ? 'guide.md' : page;
+    const out = join(to, target);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, unlinkHeld(clean(readFileSync(join(from, page), 'utf8')), hold));
-    keep.add(page);
+    writeFileSync(out, toGuide(unlinkHeld(clean(readFileSync(join(from, page), 'utf8')), hold)));
+    keep.add(target);
     copied++;
   }
-  if (existsSync(to)) for (const page of pages(to)) if (!keep.has(page)) rmSync(join(to, page));
+  if (existsSync(to)) for (const page of pages(to)) if (!keep.has(page) && page !== LANDING) rmSync(join(to, page));
 }
 writeFileSync(join(here, '.vitepress', 'held.json'), JSON.stringify(hold, null, 2) + '\n');
 console.log(`copied ${copied} page(s) from ${relative(process.cwd(), src) || '.'}${hold.length ? `, held: ${hold.join(', ')}` : ''}`);

@@ -1,7 +1,10 @@
 // Default VitePress theme with the ArgusQuery wordmark beside the logo
-// (DESIGN 1: Chakra Petch 700, "Argus" text-strong + "Query" accent-text).
+// (DESIGN 1: Chakra Petch 700, "Argus" text-strong + "Query" accent-text) and
+// the landing page as a custom layout (`layout: landing` in ko/ · en/index.md).
 import { h } from 'vue';
 import DefaultTheme from 'vitepress/theme';
+import type { Theme } from 'vitepress';
+import Landing from './Landing.vue';
 import './style.css';
 
 export default {
@@ -10,4 +13,7 @@ export default {
     h(DefaultTheme.Layout, null, {
       'nav-bar-title-after': () => h('span', { class: 'aq-wordmark' }, ['Argus', h('span', { class: 'q' }, 'Query')]),
     }),
-};
+  enhanceApp({ app }) {
+    app.component('landing', Landing);
+  },
+} satisfies Theme;

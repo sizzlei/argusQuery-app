@@ -26,20 +26,23 @@ function title(file: string): string {
   return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : file;
 }
 
-/** Sidebar of one language: the start page, one group per folder, then the pages at the top. */
+/**
+ * Sidebar of one language: the docs start page (guide.md — index.md is the
+ * landing page), one group per folder, then the pages at the top.
+ */
 function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
   const dir = join(root, lang);
   if (!existsSync(dir)) return [];
   const link = (rel: string) => `/${lang}/${rel.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`;
   const items: DefaultTheme.SidebarItem[] = [];
-  if (existsSync(join(dir, 'index.md'))) items.push({ text: title(join(dir, 'index.md')), link: link('index.md') });
+  if (existsSync(join(dir, 'guide.md'))) items.push({ text: lang === 'ko' ? '설명서 처음' : 'Docs home', link: link('guide.md') });
   for (const g of order) {
     const gd = join(dir, g);
     if (!existsSync(gd) || !statSync(gd).isDirectory()) continue;
     const pages = readdirSync(gd).filter((n) => n.endsWith('.md')).sort();
     if (pages.length) items.push({ text: groups[lang][g], items: pages.map((n) => ({ text: title(join(gd, n)), link: link(`${g}/${n}`) })) });
   }
-  for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });
+  for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md' && n !== 'guide.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });
   return items;
 }
 
@@ -47,11 +50,13 @@ function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
 const nav = (lang: Lang): DefaultTheme.NavItem[] =>
   lang === 'ko'
     ? [
+        { text: '설명서', link: '/ko/guide', activeMatch: '^/ko/(?!$)' },
         { text: '내려받기', link: `${repo}/releases` },
         { text: '이용 약관', link: `${repo}/blob/main/LICENSE` },
         { text: '제3자 고지', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ]
     : [
+        { text: 'Docs', link: '/en/guide', activeMatch: '^/en/(?!$)' },
         { text: 'Download', link: `${repo}/releases` },
         { text: 'Terms of use', link: `${repo}/blob/main/LICENSE` },
         { text: 'Third-party notices', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
