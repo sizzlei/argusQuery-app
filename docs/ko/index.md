@@ -7,7 +7,7 @@ sidebar: false
 aside: false
 footer: false
 # 소개 페이지(DESIGN 5.16 · DSN-R45 2판, S46 · S47). 화면은 Landing.vue가 이 값으로 그린다.
-# 줄표(—) 쓰지 않음 · 한 줄에 가운뎃점 하나까지 · 단추 이름은 `내려받기` · `설명서 보기` 둘만.
+# 줄표(—) 쓰지 않음 · 한 줄에 가운뎃점 하나까지 · 본문 단추 이름은 가는 곳대로(`macOS용 · Windows용 내려받기`, 모르면 `내려받기`) · `설명서 보기`, 상단 · 바닥은 `릴리스`(PG-R16 ③).
 landing:
   eyebrow: DBA를 위한 데스크톱 쿼리 도구
   title:
@@ -15,6 +15,8 @@ landing:
     - 한 창에서.
   lede: MySQL, PostgreSQL, Oracle, DocumentDB에 연결해 문장을 실행하고, 실행계획과 세션, 데드락을 결과 옆에서 확인합니다.
   download: 내려받기
+  downloadMac: macOS용 내려받기
+  downloadWin: Windows용 내려받기
   docs: 설명서 보기
   heroAlt: "ArgusQuery 메인 화면: 연결 트리, SQL 편집기, 결과 그리드"
   engines:
@@ -68,6 +70,6 @@ landing:
   end:
     title: 지금 내려받아 연결해 보세요.
     lede: 설치 없이 zip 하나로 시작합니다.
-  links: { label: 바닥 링크, docs: 설명서, download: 내려받기, terms: 이용 약관, notices: 제3자 고지, issues: 문의와 버그 제보 }
+  links: { label: 바닥 링크, docs: 설명서, releases: 릴리스, terms: 이용 약관, notices: 제3자 고지, issues: 문의와 버그 제보 }
   fine: "이 페이지의 화면은 가짜 데이터로 찍었습니다. © 2026 sizzlei. 무료로 쓸 수 있지만 오픈소스는 아닙니다."
 ---

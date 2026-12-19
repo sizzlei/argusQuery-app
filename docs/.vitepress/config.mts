@@ -14,6 +14,27 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = 'https://github.com/sizzlei/argusQuery-app';
 const held: string[] = existsSync(join(root, '.vitepress/held.json')) ? JSON.parse(readFileSync(join(root, '.vitepress/held.json'), 'utf8')) : [];
 
+/**
+ * Heading ids (PG-R17). VitePress's default slugify runs NFKD, which splits
+ * Hangul syllables into jamo, so a hand-written `#비밀번호를-다시-묻는-경우`
+ * (NFC, as typed in the drafts) never matched its heading. Same rules as the
+ * default, then composed back to NFC: Latin accents are still dropped (é → e).
+ */
+const rControl = /[\u0000-\u001f]/g;
+const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g;
+const rCombining = /[\u0300-\u036F]/g;
+const slugify = (str: string): string =>
+  str
+    .normalize('NFKD')
+    .replace(rCombining, '')
+    .replace(rControl, '')
+    .replace(rSpecial, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+    .normalize('NFC');
+
 type Lang = 'ko' | 'en';
 const groups: Record<Lang, Record<string, string>> = {
   ko: { 'getting-started': '시작하기', connections: '연결', running: '실행', results: '결과', concepts: '이해하기' },
@@ -51,13 +72,13 @@ const nav = (lang: Lang): DefaultTheme.NavItem[] =>
   lang === 'ko'
     ? [
         { text: '설명서', link: '/ko/guide', activeMatch: '^/ko/(?!$)' },
-        { text: '내려받기', link: `${repo}/releases` },
+        { text: '릴리스', link: `${repo}/releases` },
         { text: '이용 약관', link: `${repo}/blob/main/LICENSE` },
         { text: '제3자 고지', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ]
     : [
         { text: 'Docs', link: '/en/guide', activeMatch: '^/en/(?!$)' },
-        { text: 'Download', link: `${repo}/releases` },
+        { text: 'Releases', link: `${repo}/releases` },
         { text: 'Terms of use', link: `${repo}/blob/main/LICENSE` },
         { text: 'Third-party notices', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ];
@@ -79,6 +100,7 @@ export default defineConfig({
   // Project site on GitHub Pages: https://sizzlei.github.io/argusQuery-app/
   base,
   cleanUrls: true,
+  markdown: { anchor: { slugify } },
   lastUpdated: false,
   srcExclude: ['README.md', 'node_modules/**'],
   // Links to pages held back by sync.mjs --hold (not public yet).

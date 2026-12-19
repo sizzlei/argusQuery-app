@@ -7,7 +7,7 @@ sidebar: false
 aside: false
 footer: false
 # Landing page (DESIGN 5.16 · DSN-R45 2nd draft, S46 · S47), drawn by Landing.vue from these values.
-# No em dashes · at most one middle dot per line · two button names only: Download, Read the docs.
+# No em dashes · at most one middle dot per line · the button names say where they go (Download for macOS / Windows, or Download) · Read the docs; top bar and footer say Releases (PG-R16 ③).
 landing:
   eyebrow: A desktop query tool for DBAs
   title:
@@ -15,6 +15,8 @@ landing:
     - one window.
   lede: Connect to MySQL, PostgreSQL, Oracle and DocumentDB, run statements, and read plans, sessions and deadlocks right beside the results.
   download: Download
+  downloadMac: Download for macOS
+  downloadWin: Download for Windows
   docs: Read the docs
   heroAlt: "The ArgusQuery main window: connection tree, SQL editor and result grid"
   engines:
@@ -68,6 +70,6 @@ landing:
   end:
     title: Download it and connect.
     lede: One zip, no installer.
-  links: { label: Footer links, docs: Docs, download: Download, terms: Terms of use, notices: Third-party notices, issues: Questions and bug reports }
+  links: { label: Footer links, docs: Docs, releases: Releases, terms: Terms of use, notices: Third-party notices, issues: Questions and bug reports }
   fine: "The screens on this page were taken with mock data. © 2026 sizzlei. Free to use, but not open source."
 ---

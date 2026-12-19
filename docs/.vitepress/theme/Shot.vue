@@ -18,6 +18,14 @@ const darkMedia = computed(() => (mounted.value ? (isDark.value ? 'all' : 'not a
 const url = (name: string) => withBase(`/screens/${name}.webp`);
 const set = (name: string) => [...s.value.sm.map((w) => `${url(`${name}-w${w}`)} ${w}w`), `${url(name)} ${s.value.w * 2}w`].join(', ');
 const full = computed(() => url(mounted.value && !isDark.value ? s.value.light : s.value.dark));
+// Covers (screens.ts) as % of the shot, so they follow it at every width.
+const pct = (a: number, b: number) => `${(a / b) * 100}%`;
+const covers = computed(() =>
+  Object.entries(s.value.covers ?? {}).map(([name, c]) => ({
+    name,
+    style: { left: pct(c.x, s.value.w), top: pct(c.y, s.value.h), width: pct(c.w, s.value.w), height: pct(c.h, s.value.h), '--cd': c.dark, '--cl': c.light },
+  })),
+);
 </script>
 
 <template>
@@ -37,6 +45,7 @@ const full = computed(() => url(mounted.value && !isDark.value ? s.value.light :
           decoding="async"
         />
       </picture>
+      <span v-for="c in covers" :key="c.name" :class="['aq-cover', 'aq-cover--' + c.name]" :style="c.style" aria-hidden="true"><i></i></span>
     </a>
   </figure>
 </template>

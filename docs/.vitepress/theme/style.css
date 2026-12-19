@@ -29,6 +29,7 @@
   --aq-dim: #4a505a; /* text-2 */
   --aq-faint: #5f6672; /* text-3 (5.6:1 on bg-alt) */
   --aq-line: #d6d9de; /* border */
+  --aq-line-strong: #b4b9c1; /* control-border: cell edge on hover */
   --aq-bg: #ffffff; /* page */
   --aq-alt: #f3f4f6; /* bg-alt: hero lower half, engine strip, bento cells, end band */
   --aq-accent-text: #1a5fae; /* accent-text: eyebrow, links */
@@ -43,6 +44,12 @@
   --aq-eng-postgres: #2b5a80;
   --aq-eng-oracle: #8e2449;
   --aq-eng-docdb: #086630;
+  /* Engine text tokens (DESIGN 2절 · 5.13, PG-R16): the tile's letters only —
+     same hues, lightness moved for 4.5:1 on the tile over any background */
+  --aq-eng-mysql-text: #7e4300;
+  --aq-eng-postgres-text: #285578;
+  --aq-eng-oracle-text: #8e2449;
+  --aq-eng-docdb-text: #075e2c;
 }
 .dark {
   --vp-c-brand-1: #5aa9ff; /* accent */
@@ -59,6 +66,7 @@
   --aq-dim: #b9bdc6; /* text-2 */
   --aq-faint: #8b8f98; /* text-3 (5.2:1 on bg-alt) */
   --aq-line: #303237;
+  --aq-line-strong: #3a3d44; /* control-border */
   --aq-bg: #1e1f22; /* bg */
   --aq-alt: #1a1b1e; /* bg-side */
   --aq-accent-text: #8cc4ff;
@@ -71,6 +79,10 @@
   --aq-eng-postgres: #6a9fd8;
   --aq-eng-oracle: #d54f96;
   --aq-eng-docdb: #27ad5c;
+  --aq-eng-mysql-text: #f5ad45;
+  --aq-eng-postgres-text: #92b9e3;
+  --aq-eng-oracle-text: #e594bf;
+  --aq-eng-docdb-text: #2ecc6d;
 }
 
 /* Top bar: flat mark 22 + wordmark 16, gap 8 (DESIGN 1). */
@@ -96,7 +108,6 @@
    Spacing 1440: hero top 88 · between sections 136 · max width 1240 · split
    420 / 760, gap 64. 400: sides 24 · between sections 64 · all stacked. */
 .aq-landing {
-  --aq-ease: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--aq-bg);
   color: var(--aq-text);
   font-size: 16px;
@@ -126,10 +137,13 @@
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease, filter 150ms ease, transform 120ms var(--aq-ease);
+  transition: background-color 150ms ease, color 150ms ease, filter 150ms ease, transform 100ms ease;
 }
 .aq-btn { padding: 0 24px; border-radius: 10px; background: var(--aq-primary); color: #fff; }
 .aq-btn:hover { filter: brightness(1.08); }
+.aq-btn-names { display: inline-grid; justify-items: center; }
+.aq-btn-names > span { grid-area: 1 / 1; visibility: hidden; }
+.aq-btn-names > .on { visibility: visible; }
 .aq-link { padding: 0 2px; color: var(--aq-accent-text); }
 .aq-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .aq-btn:active,
@@ -170,14 +184,14 @@
   border-radius: 4px;
   background: color-mix(in srgb, var(--c) 16%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent);
-  color: var(--c);
+  color: var(--t, var(--c));
   font: 700 8.5px/1 var(--vp-font-family-mono);
   letter-spacing: -0.3px;
 }
-[data-engine='mysql'] .aq-tile { --c: var(--aq-eng-mysql); }
-[data-engine='postgres'] .aq-tile { --c: var(--aq-eng-postgres); }
-[data-engine='oracle'] .aq-tile { --c: var(--aq-eng-oracle); }
-[data-engine='docdb'] .aq-tile { --c: var(--aq-eng-docdb); }
+[data-engine='mysql'] .aq-tile { --c: var(--aq-eng-mysql); --t: var(--aq-eng-mysql-text); }
+[data-engine='postgres'] .aq-tile { --c: var(--aq-eng-postgres); --t: var(--aq-eng-postgres-text); }
+[data-engine='oracle'] .aq-tile { --c: var(--aq-eng-oracle); --t: var(--aq-eng-oracle-text); }
+[data-engine='docdb'] .aq-tile { --c: var(--aq-eng-docdb); --t: var(--aq-eng-docdb-text); }
 .aq-ver { font-family: var(--vp-font-family-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--aq-faint); }
 
 /* Screenshots (Shot.vue): cropped app content, radius 12, a soft shadow. */
@@ -205,17 +219,18 @@
 
 /* Safety bento: environment labels tall on the left, uncommitted and lock on the right. */
 .aq-bento { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto; gap: 20px; margin-top: 48px; }
-.aq-cell { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: var(--aq-alt); border: 1px solid var(--aq-line); }
+.aq-cellwrap { display: flex; }
+.aq-cell { flex: 1; display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: var(--aq-alt); border: 1px solid var(--aq-line); }
 .aq-cell h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .aq-cell p { margin-top: 4px; font-size: 15px; color: var(--aq-dim); }
 .aq-cell .aq-shot { margin-top: 18px; }
-.aq-cell-labels { grid-row: 1 / span 2; }
+.aq-cellwrap.aq-cell-labels { grid-row: 1 / span 2; }
 /* The tall cell's picture fills the cell from under its text to the bottom
    (PG-R13: no empty band above it); it is cropped, never stretched. */
 .aq-cell-labels .aq-shot { flex: 1 1 0; min-height: 320px; }
 .aq-cell-labels .aq-shot :is(a, picture) { height: 100%; }
 .aq-cell-labels .aq-shot img { height: 100%; object-fit: cover; object-position: center top; }
-.aq-cell-unlock .aq-shot { width: 300px; max-width: 100%; }
+.aq-cell-unlock .aq-shot { width: 300px; max-width: 100%; margin-inline: auto; } /* centered in its cell (PG-R16 ⓑ) */
 
 /* Before you start: three short columns over a rule, then one docs line. */
 .aq-before { padding: 144px 0 112px; }
@@ -238,38 +253,106 @@
 .aq-brand img { display: block; width: 22px; height: 22px; }
 .aq-foot nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .aq-foot nav a { font-size: 14px; color: var(--aq-dim); text-decoration: none; }
+.aq-foot nav a span { margin-left: 2px; font-size: 12px; }
 .aq-foot nav a:hover { color: var(--aq-accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .aq-landing .aq-fine { margin-top: 18px; font-size: 13px; color: var(--aq-faint); }
 
-/* Entrances (5.16 ⑤): once, on first view — opacity + 16 px up + 4 px blur,
-   420 ms, 60 ms apart inside a section. The hero plays on load: text 50 ms
-   apart, the window 120 ms later over 520 ms from 24 px (lift only). Nothing moves on
-   exit, on scroll back, or with the scroll position. */
-@keyframes aq-rise {
-  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+/* ───── Motion (DESIGN 5.16 움직임 · DSN-R46, canvas S48) ─────
+   Everything plays once; nothing follows the scroll except the hero window's
+   small parallax (CSS scroll timeline, no scroll listener); transform and
+   opacity only, no blur, no bounce. JS adds `.is-in` to a section when 20% of
+   it is in view; without JS (no `aq-js`) nothing is hidden or covered. */
+.aq-landing {
+  --aq-ease-a: cubic-bezier(0.22, 1, 0.36, 1);
+  --aq-ease-b: cubic-bezier(0.16, 1, 0.3, 1);
+  --aq-step: 70ms; /* title → lede → list */
+  --aq-rise: 24px;
+  --aq-rise-shot: 40px;
 }
-.aq-hero-text > * { animation: aq-rise 420ms var(--aq-ease) both; }
-.aq-hero-text > :nth-child(2) { animation-delay: 50ms; }
-.aq-hero-text > :nth-child(3) { animation-delay: 100ms; }
-.aq-hero-text > :nth-child(4) { animation-delay: 150ms; }
-/* The window is the page's LCP element: it rises with transform only and is
-   painted from the first frame (DSN-R46 "LCP 캡처는 바로 보이게"), so the
-   opacity · blur part of 5.16 ⑤ is left out for it. */
-@keyframes aq-lift {
-  from { transform: translateY(24px); }
+@keyframes aq-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes aq-up8 { from { opacity: 0; transform: translateY(8px); } }
+@keyframes aq-window { from { transform: translateY(48px) scale(0.96) rotateX(8deg); } }
+@keyframes aq-window-flat { from { transform: translateY(48px) scale(0.96); } }
+@keyframes aq-rows { to { transform: translateY(100%); } }
+@keyframes aq-bar { to { transform: scaleX(0); } }
+@keyframes aq-fade { from { opacity: 0; } }
+
+/* Hero, on load: eyebrow · title · lede · buttons at 0 · 80 · 160 · 240 ms. */
+.aq-hero-text > * { animation: aq-up 600ms var(--aq-ease-a) backwards; }
+.aq-hero-text > :nth-child(2) { animation-delay: 80ms; }
+.aq-hero-text > :nth-child(3) { animation-delay: 160ms; }
+.aq-hero-text > :nth-child(4) { animation-delay: 240ms; }
+/* The window rises, grows and stands up from 200 ms over 1000 ms. Its opacity
+   stays 1 from the first frame: it is the page's LCP element. */
+.aq-parallax { perspective: 1800px; }
+.aq-window { transform-origin: 50% 0; animation: aq-window 1000ms var(--aq-ease-b) 200ms backwards; }
+/* Result rows fill in, one row per step, from 1000 ms over 720 ms. */
+.aq-shot { position: relative; }
+.aq-cover { display: none; position: absolute; overflow: hidden; pointer-events: none; }
+.aq-js .aq-cover { display: block; }
+.aq-cover i { position: absolute; inset: 0; background: var(--cl); }
+.dark .aq-cover i { background: var(--cd); }
+.aq-cover--rows i { animation: aq-rows 720ms steps(12, end) 1000ms forwards; }
+/* Engine strip from 1100 ms, 50 ms apart. */
+.aq-engines li { animation: aq-up8 500ms var(--aq-ease-a) calc(1100ms + var(--i, 0) * 50ms) backwards; }
+/* A little parallax on the window as it leaves the top, 1024 px and wider. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .aq-parallax { animation: aq-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes aq-parallax { to { transform: translateY(-32px); } }
+  }
 }
-.aq-window { animation: aq-lift 520ms var(--aq-ease) 120ms both; }
-.aq-js .aq-landing [data-r] {
-  transition: opacity 420ms var(--aq-ease) var(--d, 0ms), transform 420ms var(--aq-ease) var(--d, 0ms), filter 420ms var(--aq-ease) var(--d, 0ms);
+
+/* Sections: title 0 · lede 70 · list 140 ms over 560 ms (24 px up); pictures
+   180 ms over 720 ms (40 px up, 98 % → 100 %), side by side 60 ms apart. */
+.aq-js .aq-reveal [data-r] {
+  transition-property: opacity, transform;
+  transition-timing-function: var(--aq-ease-a);
 }
-.aq-js .aq-landing [data-r]:not(.is-in) { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+.aq-js .aq-reveal [data-r='t'] { transition-duration: 560ms; transition-delay: calc(var(--i, 0) * var(--aq-step)); }
+.aq-js .aq-reveal [data-r='s'] { transition-duration: 720ms; transition-delay: calc(2 * var(--aq-step) + 40ms + var(--j, 0) * 60ms); }
+.aq-js .aq-reveal:not(.is-in) [data-r='t'] { opacity: 0; transform: translateY(var(--aq-rise)); }
+.aq-js .aq-reveal:not(.is-in) [data-r='s'] { opacity: 0; transform: translateY(var(--aq-rise-shot)) scale(0.98); }
+/* The plan's cost bar fills 500 ms after its picture starts coming in, over 700 ms. */
+.aq-cover--bar i { transform-origin: 100% 50%; }
+.aq-reveal.is-in .aq-cover--bar i { animation: aq-bar 700ms var(--aq-ease-a) calc(2 * var(--aq-step) + 40ms + 500ms) forwards; }
+
+/* Hover, on a mouse only: cells and engine names lift 2 px and their edge
+   brightens (180 ms); the button's fill 150 ms; a text link's arrow moves 4 px. */
+@media (hover: hover) and (pointer: fine) {
+  .aq-cell,
+  .aq-engines li { transition: transform 180ms var(--aq-ease-a), border-color 180ms var(--aq-ease-a); }
+  .aq-cell:hover { transform: translateY(-2px); border-color: var(--aq-line-strong); }
+  .aq-engines li:hover { transform: translateY(-2px); }
+  .aq-engines li:hover .aq-tile { box-shadow: inset 0 0 0 1px var(--c); }
+  .aq-link span { transition: transform 150ms var(--aq-ease-a); }
+  .aq-link:hover span { transform: translateX(4px); }
+}
+
+/* Narrow (one column): no tilt, sections 16 px up, 40 ms apart. The parallax
+   is already off below 1024. */
+@media (max-width: 860px) {
+  .aq-landing { --aq-step: 40ms; --aq-rise: 16px; --aq-rise-shot: 16px; }
+  .aq-window { animation-name: aq-window-flat; }
+}
+
+/* Reduced motion: no movement, scaling, tilt, parallax or covers; text fades in
+   over 200 ms and pictures are there from the start; hover changes color only.
+   The !important beats VitePress's own reduced-motion reset (every animation
+   1 ms, every transition 0 s), which would otherwise drop the 200 ms fade. */
 @media (prefers-reduced-motion: reduce) {
   .aq-hero-text > *,
-  .aq-window { animation: none; }
-  .aq-js .aq-landing [data-r] { transition: opacity 150ms linear; }
-  .aq-js .aq-landing [data-r]:not(.is-in) { transform: none; filter: none; }
-  .aq-btn,
-  .aq-link { transition: background-color 150ms ease, color 150ms ease, filter 150ms ease; }
+  .aq-engines li { animation: aq-fade 200ms linear backwards !important; }
+  .aq-window,
+  .aq-parallax { animation: none !important; }
+  .aq-js .aq-cover { display: none; }
+  .aq-js .aq-reveal [data-r='t'] { transition: opacity 200ms linear !important; }
+  .aq-js .aq-reveal:not(.is-in) [data-r='t'] { transform: none; }
+  .aq-js .aq-reveal [data-r='s'],
+  .aq-js .aq-reveal:not(.is-in) [data-r='s'] { opacity: 1; transform: none; transition: none; }
+  .aq-cell:hover,
+  .aq-engines li:hover,
+  .aq-link:hover span,
   .aq-btn:active,
   .aq-link:active { transform: none; }
 }
@@ -300,7 +383,7 @@
   .aq-wide { margin-top: 28px; }
   .aq-bento { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
   .aq-cell { padding: 16px; }
-  .aq-cell-labels { grid-row: auto; }
+  .aq-cellwrap.aq-cell-labels { grid-row: auto; }
   .aq-cell-labels .aq-shot { flex: none; min-height: 0; }
   .aq-cell-labels .aq-shot :is(a, picture),
   .aq-cell-labels .aq-shot img { height: auto; }
