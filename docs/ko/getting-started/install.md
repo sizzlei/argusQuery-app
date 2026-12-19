@@ -1,0 +1,46 @@
+---
+title: 설치
+version: 0.0.1
+---
+
+# 설치
+
+> 대상 버전: 0.0.1 이상 · macOS · Windows
+
+## 내려받기
+
+[GitHub Releases](https://github.com/sizzlei/argusQuery-app/releases)에서 운영체제에 맞는 파일을 받습니다.
+
+| 운영체제 | 파일 |
+| --- | --- |
+| macOS(Apple 실리콘 · Intel) | `ArgusQuery-macos-universal.zip` |
+| Windows(64비트) | `ArgusQuery-windows-amd64.zip` |
+
+## macOS
+
+1. zip을 풀고 **ArgusQuery.app**을 **응용 프로그램** 폴더로 옮깁니다.
+2. 앱을 엽니다. 이 앱은 Apple 공증을 받지 않아서, 처음 열 때 macOS가 확인할 수 없는 앱이라며 열지 않습니다.
+3. **시스템 설정 › 개인정보 보호 및 보안**에서 아래 **보안** 쪽의 ArgusQuery 줄 **그래도 열기**를 누르고, 다시 나오는 창에서 **열기**를 누른 뒤 로그인 암호를 넣습니다.
+   - **그래도 열기**는 앱을 열려고 한 뒤 약 1시간 동안만 보입니다. 보이지 않으면 앱을 한 번 더 열어 본 뒤 다시 찾습니다.
+4. 한 번 열고 나면 다음부터는 바로 열립니다.
+
+## Windows
+
+1. zip을 풀고 **ArgusQuery.exe**를 둘 폴더에 둡니다. 설치 프로그램은 없습니다 — 그 파일을 실행하면 됩니다.
+2. 처음 실행할 때 **Windows의 PC 보호**(Microsoft Defender SmartScreen) 창이 뜨면 **추가 정보**를 누르고 **실행**을 누릅니다. 게시자는 "알 수 없는 게시자"로 나옵니다.
+   - **실행** 단추가 없으면 회사 정책으로 막혀 있는 것입니다. PC 관리자에게 문의하세요.
+3. 앱 화면에는 Microsoft **WebView2 런타임**이 필요합니다. Windows 11에는 들어 있고, 대부분의 Windows 10에도 이미 있습니다. 없다는 안내가 나오면 Microsoft의 [WebView2 런타임](https://developer.microsoft.com/microsoft-edge/webview2/)을 설치합니다.
+
+## 처음 실행 — 마스터 비밀번호
+
+처음 실행하면 **마스터 비밀번호 정하기** 화면이 나옵니다. 저장한 DB 비밀번호를 이 비밀번호로 암호화하고, 이후에는 실행할 때마다 이 비밀번호로 잠금을 풉니다. **잊으면 되찾을 수 없으니** 따로 적어 두세요 — [마스터 비밀번호와 툴 잠금](../connections/passwords.md). 그다음은 [첫 문장 실행하기](./first-query.md)로 이어집니다.
+
+## 업데이트
+
+이 버전에는 자동 업데이트가 없습니다. 새 버전을 위처럼 내려받아 앱(macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**)을 바꿔 넣습니다. macOS는 새 앱을 처음 열 때 위 3단계를 다시 할 수 있습니다.
+
+연결 정의 · 설정 · 쿼리 이력 · 저장한 비밀번호는 앱 밖(macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`)에 있어서 앱을 바꿔도 그대로 남습니다.
+
+## 지우기
+
+앱(macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**)을 지웁니다. 연결 정의 · 설정 · 이력까지 지우려면 위 폴더도 지웁니다.

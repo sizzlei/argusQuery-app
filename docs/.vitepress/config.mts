@@ -1,0 +1,108 @@
+// ArgusQuery user docs (RSC-R07): VitePress, Korean (default) and English,
+// built by .github/workflows/docs.yml of github.com/sizzlei/argusQuery-app
+// and served from GitHub Pages.
+// Pages come from the drafts through sync.mjs; the sidebar is built from
+// their folders and frontmatter titles, so a synced page shows up by itself.
+import { defineConfig, type DefaultTheme } from 'vitepress';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const base = process.env.DOCS_BASE ?? '/argusQuery-app/';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Public repository: downloads (Releases), terms of use and third-party notices.
+const repo = 'https://github.com/sizzlei/argusQuery-app';
+const held: string[] = existsSync(join(root, '.vitepress/held.json')) ? JSON.parse(readFileSync(join(root, '.vitepress/held.json'), 'utf8')) : [];
+
+type Lang = 'ko' | 'en';
+const groups: Record<Lang, Record<string, string>> = {
+  ko: { 'getting-started': '시작하기', connections: '연결', running: '실행', results: '결과', concepts: '이해하기' },
+  en: { 'getting-started': 'Getting started', connections: 'Connections', running: 'Running statements', results: 'Results', concepts: 'Concepts' },
+};
+const order = ['getting-started', 'connections', 'running', 'results', 'concepts'];
+
+function title(file: string): string {
+  const m = /^---\r?\n[\s\S]*?^title:\s*(.+)$/m.exec(readFileSync(file, 'utf8'));
+  return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : file;
+}
+
+/** Sidebar of one language: the start page, one group per folder, then the pages at the top. */
+function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
+  const dir = join(root, lang);
+  if (!existsSync(dir)) return [];
+  const link = (rel: string) => `/${lang}/${rel.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`;
+  const items: DefaultTheme.SidebarItem[] = [];
+  if (existsSync(join(dir, 'index.md'))) items.push({ text: title(join(dir, 'index.md')), link: link('index.md') });
+  for (const g of order) {
+    const gd = join(dir, g);
+    if (!existsSync(gd) || !statSync(gd).isDirectory()) continue;
+    const pages = readdirSync(gd).filter((n) => n.endsWith('.md')).sort();
+    if (pages.length) items.push({ text: groups[lang][g], items: pages.map((n) => ({ text: title(join(gd, n)), link: link(`${g}/${n}`) })) });
+  }
+  for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });
+  return items;
+}
+
+/** Top bar on every page: downloads and the terms (the footer shows only on pages without a sidebar). */
+const nav = (lang: Lang): DefaultTheme.NavItem[] =>
+  lang === 'ko'
+    ? [
+        { text: '다운로드', link: `${repo}/releases` },
+        { text: '이용 약관', link: `${repo}/blob/main/LICENSE` },
+        { text: '제3자 고지', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
+      ]
+    : [
+        { text: 'Download', link: `${repo}/releases` },
+        { text: 'Terms of use', link: `${repo}/blob/main/LICENSE` },
+        { text: 'Third-party notices', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
+      ];
+
+const theme = (lang: Lang): DefaultTheme.Config => ({
+  nav: nav(lang),
+  sidebar: sidebar(lang),
+  outline: { level: [2, 3], label: lang === 'ko' ? '이 페이지' : 'On this page' },
+  docFooter: lang === 'ko' ? { prev: '이전', next: '다음' } : { prev: 'Previous', next: 'Next' },
+  darkModeSwitchLabel: lang === 'ko' ? '테마' : 'Appearance',
+  sidebarMenuLabel: lang === 'ko' ? '메뉴' : 'Menu',
+  returnToTopLabel: lang === 'ko' ? '맨 위로' : 'Return to top',
+  langMenuLabel: lang === 'ko' ? '언어' : 'Change language',
+});
+
+export default defineConfig({
+  title: 'ArgusQuery',
+  description: 'MySQL · PostgreSQL · Oracle · DocumentDB desktop query tool',
+  // Project site on GitHub Pages: https://sizzlei.github.io/argusQuery-app/
+  base,
+  cleanUrls: true,
+  lastUpdated: false,
+  srcExclude: ['README.md', 'node_modules/**'],
+  // Links to pages held back by sync.mjs --hold (not public yet).
+  // Links are relative (./passwords, ../connections/passwords.md): match the page's own name.
+  ignoreDeadLinks: held.map((p) => new RegExp(`(^|/)${p.replace(/^.*\//, '').replace(/\.md$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.md)?(#.*)?$`)),
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'mark.svg' }]],
+  themeConfig: {
+    logo: '/mark.svg',
+    socialLinks: [{ icon: 'github', link: repo }],
+    footer: {
+      message: `<a href="${repo}/blob/main/LICENSE">이용 약관 · Terms of use</a> · <a href="${repo}/blob/main/THIRD_PARTY_NOTICES.md">제3자 고지 · Third-party notices</a>`,
+      copyright: '© 2026 sizzlei',
+    },
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          ko: {
+            translations: {
+              button: { buttonText: '검색', buttonAriaLabel: '검색' },
+              modal: { noResultsText: '검색 결과가 없습니다.', resetButtonTitle: '지우기', footer: { selectText: '선택', navigateText: '이동', closeText: '닫기' } },
+            },
+          },
+        },
+      },
+    },
+  },
+  locales: {
+    ko: { label: '한국어', lang: 'ko-KR', link: '/ko/', themeConfig: theme('ko') },
+    en: { label: 'English', lang: 'en-US', link: '/en/', themeConfig: theme('en') },
+  },
+});
