@@ -5,6 +5,7 @@ import { h } from 'vue';
 import DefaultTheme from 'vitepress/theme';
 import type { Theme } from 'vitepress';
 import Landing from './Landing.vue';
+import Shot from './Shot.vue';
 import './style.css';
 
 export default {
@@ -15,5 +16,6 @@ export default {
     }),
   enhanceApp({ app }) {
     app.component('landing', Landing);
+    app.component('Shot', Shot);
   },
 } satisfies Theme;
