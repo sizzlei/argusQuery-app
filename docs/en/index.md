@@ -28,8 +28,9 @@ ArgusQuery is a desktop app (macOS · Windows) for connecting to MySQL, PostgreS
 - [Add a manual connection](./connections/manual-connection.md)
 - [Master password and app lock](./connections/passwords.md)
 - [Environment labels](./connections/environment-labels.md) · [Export and import connections](./connections/import-export.md)
-- [Run statements](./running/statements.md) · [Read results](./results/grid.md) · [Export results](./results/export.md)
+- [Run statements](./running/statements.md) · [Commits and transactions](./running/transactions.md) · [Read results](./results/grid.md) · [Export results](./results/export.md)
 
 - [Query history](./running/query-history.md) · [Select, copy and cell detail](./results/cell-detail-and-copy.md)
 - [Working with production databases](./concepts/production-databases.md)
+- [Compatibility](./compatibility.md) — tested database versions, operating systems and engine notes
 - [Troubleshooting](./troubleshooting.md)

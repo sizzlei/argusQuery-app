@@ -31,7 +31,7 @@ A tab with a connection has a one-row toolbar under the tab row. Icon buttons ha
 | Connection box | Engine icon · connection name · environment label — click to change this tab's connection (`⇧⌘L` · `Ctrl+Shift+L`). Long names are shortened; the tooltip shows the full name and server version |
 | DB box | This tab's current database (the **schema** in PostgreSQL and Oracle) — see "Current database" |
 | Version badge | Engine and server version (as the database reports it) |
-| **AutoCommit** switch | Commit mode — when on (the default), each statement is committed right away. Not shown in DocumentDB tabs |
+| **AutoCommit** switch | Commit mode — on (the default) commits each statement right away; off is manual commit ([Commits and transactions](./transactions.md)). With uncommitted writes, **Uncommitted N** · **Rollback** · **Commit** appear beside it. Not shown in DocumentDB tabs |
 | Format · Save (right end) | Format document (`⌥⇧F` · `Shift+Alt+F`) · Save (`⌘S` · `Ctrl+S`) |
 
 - The engine icon is a letter tile — `My` MySQL · `Pg` PostgreSQL · `Or` Oracle · `{}` DocumentDB. The same icon appears in My connections, the connection switcher and the status bar.
@@ -71,7 +71,8 @@ Select several statements and run, or choose **Whole script**, to run them one b
 
 - "Running script 3 / 5" and the elapsed time appear above the result panel. **Cancel** in the toolbar cancels the current statement; the rest become **not run**.
 - Statements with results (SELECT and so on) each get a result tab (result tab number = statement number). Statements without rows (UPDATE · DDL · `USE`) don't create a result tab; each leaves one line in the **Messages** tab. The last line reads "Script done — succeeded · failed · not run · time".
-- **On an error it stops and asks** — choose under "Stopped at statement N (line M) · K ran · L left" and the database's error text.
+- Each statement gets a mark next to the line numbers — `·` not run · `◐` running · `✓` succeeded · `✕` failed (that line gets a red background and a wavy underline). Running again in that tab clears them.
+- **On an error it stops and asks** (default) — choose under "Stopped at statement N (line M) · K ran · L left" and the database's error text.
 
 | Button | What it does |
 | --- | --- |
@@ -79,12 +80,27 @@ Select several statements and run, or choose **Whole script**, to run them one b
 | **Go to the failed statement** | Selects it in the editor — the rest don't run |
 | **End** (default) | Stops here |
 
-- With autocommit (the default), changes from the statements before the stop are already applied.
+- Change what happens on an error in **Settings › Results › On a script error** — **Stop and ask** (default) · **Stop** (ends without asking) · **Continue** (skips the failed statement). Even with **Continue**, a lost connection stops the script.
+- With autocommit (the default), changes from the statements before the stop are already applied; with manual commit they stay uncommitted ([Commits and transactions](./transactions.md)).
 - The editor runs up to 5,000 statements at once.
 
 ## Commit
 
-**Autocommit** is the default (toolbar **AutoCommit** on) — UPDATE, DELETE and DDL take effect as soon as they run.
+**Autocommit** is the default (toolbar **AutoCommit** on) — UPDATE, DELETE and DDL take effect as soon as they run. With the switch off, nothing takes effect until you click **Commit** — see [Commits and transactions](./transactions.md).
+
+## Open and save files
+
+| To | macOS | Windows |
+| --- | --- | --- |
+| Open a file | **File › Open file…** · `⌘O` | `Ctrl+O` |
+| Save | Toolbar Save · `⌘S` | `Ctrl+S` |
+| Save as | **File › Save as…** · `⇧⌘S` | `Ctrl+Shift+S` |
+
+- A saved tab is named after its file. Saving a new tab the first time opens the Save as dialog.
+- A tab with unsaved changes shows ● where its × is (hover to see ×).
+- Closing an unsaved tab or quitting asks **Don't save** · **Cancel** · **Save** (default).
+- A file keeps the encoding, line endings and BOM it was opened with. If another program changed the file meanwhile, you're asked whether to overwrite it.
+- Tabs that were open aren't restored when you start the app again.
 
 ## When it fails
 
@@ -92,21 +108,13 @@ The result panel switches to the **Messages** tab and shows **the database's err
 
 ## DocumentDB
 
-In a DocumentDB tab you write **command documents (JSON)** and **some mongosh shell commands**. The whole tab runs from the top, and **the last statement's result** is shown.
+In a DocumentDB tab you write mongosh **collection methods** (`db.products.find(…).limit(20)` and so on), **command documents (JSON)** and some shell commands (`use` · `show dbs` · `show collections` · `db.runCommand` and so on). The whole tab runs from top to bottom, and **the last statement's result** is shown.
 
 ```js
 use catalog
-show collections
-{"find": "products", "filter": {"category": "fruit"}, "limit": 20}
+db.products.find({ category: "fruit" }).sort({ price: -1 }).limit(20)
 ```
 
-| You can use | Meaning |
-| --- | --- |
-| Command documents `{"find": …}` · `{"aggregate": …}` and so on | Run the DocumentDB command as written |
-| `use <db>` | Change this tab's current database (remembered per tab, shown in the toolbar DB box) |
-| `show dbs` · `show databases` | List databases |
-| `show collections` · `show tables` | List collections in the current database |
-| `db.getName()` · `db.getSiblingDB("…")` · `db.runCommand({…})` · `db.adminCommand({…})` | Current database name · another database · run a command |
-
-- Add `"$db"` to a command document to run it in that database. With no current database you see "No current database. Run use &lt;db> first."
-- Other shell syntax (variables, loops, collection methods such as `db.<collection>.find()`) doesn't run yet; you get an **Unsupported shell command** error. Write a command document instead of a collection method — the error shows an example.
+- `use <db>` changes this tab's current database (remembered per tab, shown in the toolbar DB box). Put `"$db"` in a command document to run it in that database. Without a current database you see "No current database. Run use &lt;db> first."
+- General JavaScript (variables, loops, functions) doesn't run — it stops with an **Unsupported shell command** error.
+- The supported methods, cursor chain and how to write values are in [Running DocumentDB](./documentdb.md).

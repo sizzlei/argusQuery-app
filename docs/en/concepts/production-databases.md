@@ -19,7 +19,7 @@ ArgusQuery doesn't block UPDATE, DELETE, or DDL, or open a connection read-only 
 
 ## What you should do
 
-- **Autocommit** is the default. A statement takes effect as soon as it runs. If you want to review several statements before they take effect, open and close a transaction yourself inside the statements (`START TRANSACTION` … `COMMIT`), or run them on development or staging first.
+- **Autocommit** is the default. A statement takes effect as soon as it runs. If you want to review several statements before they take effect, turn the toolbar **AutoCommit** off, run them, check the results and then **Commit** ([Commits and transactions](../running/transactions.md)), or run them on development or staging first. The app asks before you close a tab, connection or the app with uncommitted changes. DDL in MySQL and Oracle commits at once even inside a transaction.
 - Without a selection, only the statement at the cursor runs. Several statements run when you select them or choose **Whole script** — check what will run before you run it.
 - For production connections, an **account with read privileges only** is recommended (the app's read-only option can't stop writes inside Oracle functions or procedures, so account privileges are the sure way). Keep a separate connection with a write account for tasks that need it, so the label and the account tell them apart.
 - For production connections through a local proxy or tunnel (`127.0.0.1`), the address doesn't show the environment — give them a clear name and label (for example, name `order-prod`, label `prod`).

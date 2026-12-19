@@ -21,11 +21,20 @@ In DocumentDB results, each document is one row.
 
 ## Large results
 
-The first **1,000 rows** are read and shown. If there are more, **Fetch next 500 rows** and "{n} rows shown · more available" appear under the table, and the result line above the table shows a count like `1000+ rows`.
+The first **1,000 rows** (your setting) are read and shown. If there are more, the band under the table shows **Fetch next 1,000 rows** · **Fetch all** and "1,000 rows shown · more available", and the result line above the table shows a count like `1,000+ rows`. Row counts the app makes use thousands separators (values from the database don't).
 
-- Change how many rows are read first in **Settings › Results › Rows fetched first** (100 · 500 · 1,000 · 5,000). The statement isn't changed — no `LIMIT` is added; only the first part is read and the rest waits for the next fetch.
-
+- **Fetch next N rows** reads as many more as your setting.
+- **Fetch all** reads the remaining rows to the end. While it reads, the band shows "Fetching · N rows · Ns" and **Cancel**, and the toolbar Run button turns into Cancel too. **Cancel** keeps the rows already read, and you can continue later. When done: "All N rows".
+- If reading fails, "Stopped at N rows — couldn't fetch" appears with the database's error text; the rows read so far stay.
+- Change how many rows are read first in **Settings › Results › Rows fetched first** (100 · 500 · 1,000 · 5,000 · **No limit**). With **No limit**, running a single statement reads to the end (results of a multi-statement run show the first rows only). The statement isn't changed — no `LIMIT` is added; only the first part is read and the rest waits for the next fetch.
+- Very many rows take time and memory. Fetch what you need; for everything, [Export results](./export.md) reads to the end on the server and writes a file.
 - If you run another statement on the same connection, the earlier result's remaining rows can no longer be fetched ("The result was closed. Run the statement again."). Run that statement again.
+
+## Column width and pinning
+
+- Drag a column header's edge to resize it. Double-click the edge to **Fit to content**.
+- Right-click a column header (from the keyboard, `Shift+F10` on a cell) for **Fit to content** · **Pin up to this column** · **Unpin columns**. Pinned columns stay at the left when you scroll sideways.
+- Widths and pinning stay as you switch result tabs. Only the visible rows are drawn, so scrolling stays smooth with many rows.
 
 ## Zero rows
 

@@ -28,8 +28,9 @@ ArgusQuery는 MySQL · PostgreSQL · Oracle · DocumentDB에 연결해 문장을
 - [수동 연결 등록](./connections/manual-connection.md)
 - [마스터 비밀번호와 툴 잠금](./connections/passwords.md)
 - [환경 라벨](./connections/environment-labels.md) · [연결 내보내기 · 가져오기](./connections/import-export.md)
-- [문장 실행](./running/statements.md) · [결과 보기](./results/grid.md) · [결과 내보내기](./results/export.md)
+- [문장 실행](./running/statements.md) · [커밋 · 트랜잭션](./running/transactions.md) · [결과 보기](./results/grid.md) · [결과 내보내기](./results/export.md)
 
 - [쿼리 이력](./running/query-history.md) · [셀 고르기 · 복사 · 셀 상세](./results/cell-detail-and-copy.md)
 - [운영 DB를 다룰 때](./concepts/production-databases.md)
+- [호환성](./compatibility.md) — 시험한 DB 버전 · 운영체제 · 엔진별로 알아 둘 점
 - [문제 해결](./troubleshooting.md)

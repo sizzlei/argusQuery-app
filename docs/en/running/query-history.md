@@ -26,7 +26,7 @@ Narrow the list from the top of the window.
 - **Period**: 1 day · 7 days (default) · 30 days · All time.
 - **Failed only**: runs that failed or were cancelled.
 
-The list is newest first, grouped by date (Today · Yesterday · date). Each entry shows the time, a status dot (Succeeded · Failed · Cancelled), the statement's first line, the connection and its environment label, the database, and the result (rows or rows affected). Up to the **latest 500** entries are shown at once — if there are more, "Showing the latest 500 — narrow with Find." appears.
+The list is newest first, grouped by date (Today · Yesterday · date). Each entry shows the time, a status dot (Succeeded · Failed · Cancelled), the statement's first line, the connection and its environment label, the database, and the result (rows fetched or `N rows changed`). Up to the **latest 500** entries are shown at once — if there are more, "Showing the latest 500 — narrow with Find." appears.
 
 If nothing is found, **Search all time** widens the period.
 
@@ -44,7 +44,7 @@ Select an entry to see the full statement and, if it failed, the error, plus the
 
 ## What is kept — and what isn't
 
-- Kept: the statement, connection name, environment label, engine, database, tab, result (succeeded · failed · cancelled, rows · rows affected), time taken, and the first line of an error.
+- Kept: the statement, connection name, environment label, engine, database, tab, result (succeeded · failed · cancelled, rows fetched · rows changed), time taken, and the first line of an error.
 - **Result rows (data) are not kept.**
 - **Password literals are saved masked as `***`** — in statements like `CREATE USER … IDENTIFIED BY '…'`, `ALTER USER … PASSWORD '…'`, `SET PASSWORD = '…'`, and DocumentDB `pwd: "…"` or `changeUserPassword(…)`. Column names such as `password_hash` are left as they are.
 - If a statement is longer than 64 KB, only the first 64 KB is saved ("Only the first 64 KB was kept.").
