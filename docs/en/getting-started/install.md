@@ -16,7 +16,7 @@ Get the file for your operating system from [GitHub Releases](https://github.com
 | macOS (Apple silicon · Intel) | `ArgusQuery-macos-universal.zip` |
 | Windows (64-bit) | `ArgusQuery-windows-amd64.zip` |
 
-- Each zip contains the app with the terms of use (`LICENSE`) and the third-party notices (`THIRD_PARTY_NOTICES`).
+- Each zip contains the app with the terms of use (`LICENSE`) and the third-party notices (`THIRD_PARTY_NOTICES.md`).
 - Check a download against the `.sha256` file of the same name (macOS `shasum -a 256 <file>` · Windows `certutil -hashfile <file> SHA256`).
 
 ## macOS

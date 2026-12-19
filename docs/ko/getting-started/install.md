@@ -16,7 +16,7 @@ version: 0.0.1
 | macOS(Apple 실리콘 · Intel) | `ArgusQuery-macos-universal.zip` |
 | Windows(64비트) | `ArgusQuery-windows-amd64.zip` |
 
-- zip에는 앱과 함께 이용 약관(`LICENSE`) · 제3자 고지(`THIRD_PARTY_NOTICES`)가 들어 있습니다.
+- zip에는 앱과 함께 이용 약관(`LICENSE`) · 제3자 고지(`THIRD_PARTY_NOTICES.md`)가 들어 있습니다.
 - 같은 이름의 `.sha256` 파일로 내려받은 파일이 온전한지 확인할 수 있습니다(macOS `shasum -a 256 <파일>` · Windows `certutil -hashfile <파일> SHA256`).
 
 ## macOS
