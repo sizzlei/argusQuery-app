@@ -84,9 +84,14 @@ export default defineConfig({
   // Links to pages held back by sync.mjs --hold (not public yet).
   // Links are relative (./passwords, ../connections/passwords.md): match the page's own name.
   ignoreDeadLinks: held.map((p) => new RegExp(`(^|/)${p.replace(/^.*\//, '').replace(/\.md$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.md)?(#.*)?$`)),
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'mark.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'mark.svg' }],
+    // Landing entrances (Landing.vue): mark JS before the first paint so a section
+    // waiting for its entrance is never shown and then hidden. Without JS nothing hides.
+    ['script', {}, "document.documentElement.classList.add('aq-js')"],
+  ],
   themeConfig: {
-    logo: { src: '/mark.svg', alt: '' },
+    logo: { src: '/mark.svg', alt: '', width: 22, height: 22 },
     // The wordmark (DESIGN 1: Chakra Petch 700, Argus + accent Query) comes from the theme slot.
     siteTitle: false,
     socialLinks: [{ icon: 'github', link: repo }],

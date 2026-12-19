@@ -1,21 +1,42 @@
 <script setup lang="ts">
-// A landing-page screenshot by key (screens.ts), or a "capture pending" frame.
-import { computed } from 'vue';
+// A landing-page screenshot by key (screens.ts) in the site theme's colors.
+// One <picture> per shot: the browser fetches only the dark or the light file,
+// and from srcset only the size the layout needs (`sizes` from the caller).
+// Before hydration the theme choice follows the OS setting (the theme's own
+// default); after it, the site theme switch (isDark) decides. Clicking opens
+// the full 2× file — on a narrow screen a shot is shown well below 1×.
+import { computed, onMounted, ref } from 'vue';
 import { useData, withBase } from 'vitepress';
 import { shots } from './screens';
 
-const props = defineProps<{ k: string; alt: string }>();
-const { lang } = useData();
-const s = computed(() => shots[props.k] ?? {});
-const style = computed(() => (s.value.w ? { width: `${s.value.w}px` } : undefined));
-const pending = computed(() => (lang.value.toLowerCase().startsWith('ko') ? '화면 캡처 준비 중' : 'Screenshot coming soon'));
+const props = defineProps<{ k: string; alt: string; sizes?: string; eager?: boolean }>();
+const { isDark } = useData();
+const s = computed(() => shots[props.k]);
+const mounted = ref(false);
+onMounted(() => (mounted.value = true));
+const darkMedia = computed(() => (mounted.value ? (isDark.value ? 'all' : 'not all') : '(prefers-color-scheme: dark)'));
+const url = (name: string) => withBase(`/screens/${name}.webp`);
+const set = (name: string) => [...s.value.sm.map((w) => `${url(`${name}-w${w}`)} ${w}w`), `${url(name)} ${s.value.w * 2}w`].join(', ');
+const full = computed(() => url(mounted.value && !isDark.value ? s.value.light : s.value.dark));
 </script>
 
 <template>
-  <figure v-if="s.dark || s.light" class="aq-shot" :style="style">
-    <!-- On a narrow screen a shot shrinks below 0.6× (DSN-R36 ⑤ can't hold at 400): the link opens it at full size. -->
-    <a v-if="s.dark" :class="{ 'only-dark': s.light }" :href="withBase('/screens/' + s.dark)" target="_blank" rel="noopener"><img loading="lazy" :src="withBase('/screens/' + s.dark)" :alt="alt" /></a>
-    <a v-if="s.light" :class="{ 'only-light': s.dark }" :href="withBase('/screens/' + s.light)" target="_blank" rel="noopener"><img loading="lazy" :src="withBase('/screens/' + s.light)" :alt="alt" /></a>
+  <figure v-if="s" class="aq-shot">
+    <a :href="full" target="_blank" rel="noopener">
+      <picture>
+        <source :srcset="set(s.dark)" :sizes="sizes" :media="darkMedia" />
+        <img
+          :src="url(s.light)"
+          :srcset="set(s.light)"
+          :sizes="sizes"
+          :alt="alt"
+          :width="s.w"
+          :height="s.h"
+          :loading="eager ? 'eager' : 'lazy'"
+          :fetchpriority="eager ? 'high' : undefined"
+          decoding="async"
+        />
+      </picture>
+    </a>
   </figure>
-  <figure v-else class="aq-shot pending" role="img" :aria-label="pending + ' — ' + alt"><span>{{ pending }}</span></figure>
 </template>
