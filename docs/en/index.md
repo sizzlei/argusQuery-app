@@ -59,7 +59,7 @@ landing:
       cards:
         - { k: labels, title: Environment labels, text: "Connections, tabs and the toolbar carry the same color.", alt: "Environment labels in Settings: local, dev, stg and prod, with prod treated as production." }
         - { k: transactions, title: Uncommitted statements, text: "With AutoCommit off, the statements waiting for a commit are listed together.", alt: "The Uncommitted button on the toolbar and the list of three statements not yet committed." }
-        - { k: unlock, title: Tool lock, text: "Saved passwords stay locked behind a master password.", alt: "The Open ArgusQuery screen with a master password field and an Open button." }
+        - { k: unlock, title: App lock, text: "Saved passwords stay locked behind a master password.", alt: "The Open ArgusQuery screen with a master password field and an Open button." }
   before:
     title: Before you start
     cols:
