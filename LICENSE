@@ -1,0 +1,95 @@
+ArgusQuery 이용 약관
+Copyright (c) 2026 sizzlei. All rights reserved.
+
+ArgusQuery(이하 "소프트웨어")는 오픈소스 소프트웨어가 아닙니다. 소프트웨어를
+설치하거나 사용하면 이 약관에 동의한 것으로 봅니다.
+
+1. 사용 허락
+   저작권자는 개인과 조직에게 소프트웨어를 무료로 설치하고 사용할 수 있는
+   비독점적이고 양도할 수 없는 권리를 허락합니다.
+
+2. 금지 사항
+   다음은 저작권자의 서면 허락 없이 할 수 없습니다.
+   a) 소프트웨어를 복제해 다른 사람에게 배포 · 판매 · 대여 · 재게시하는 것.
+      공식 배포 주소(https://github.com/sizzlei/argusQuery-app/releases)를
+      알려 주는 것은 허용됩니다.
+   b) 소프트웨어를 수정하거나 소프트웨어를 바탕으로 파생 저작물을 만드는 것.
+   c) 소프트웨어를 역설계 · 디컴파일 · 디스어셈블하는 것. 단, 관련 법률이
+      명시적으로 허용하는 범위는 제외합니다.
+   d) 소프트웨어의 저작권 표시나 이 약관을 지우거나 바꾸는 것.
+
+3. 제3자 구성요소
+   소프트웨어에는 오픈소스 구성요소가 들어 있으며, 각 구성요소는
+   THIRD_PARTY_NOTICES.md에 적힌 각자의 라이선스를 따릅니다. 이 약관은 그
+   라이선스가 주는 권리를 제한하지 않습니다.
+
+4. 보증의 부인
+   소프트웨어는 "있는 그대로" 제공되며, 상품성 · 특정 목적 적합성 · 권리
+   비침해를 포함한 어떤 명시적 · 묵시적 보증도 하지 않습니다.
+
+5. 책임의 제한
+   관련 법률이 허용하는 최대 범위에서, 저작권자는 소프트웨어의 사용 또는
+   사용 불가로 생긴 어떤 손해(데이터베이스 데이터의 손실 · 변경, 업무 중단을
+   포함)에 대해서도 책임지지 않습니다. 데이터베이스에서 실행하는 문장과 그
+   결과는 사용자의 책임입니다.
+
+6. 종료
+   이 약관을 어기면 사용 허락은 자동으로 끝나며, 사용자는 소프트웨어를
+   지워야 합니다.
+
+7. 약관 변경
+   새 버전의 소프트웨어에는 새 약관이 적용될 수 있습니다.
+
+8. 기준 언어
+   이 약관은 한국어 본문이 기준이며 영문은 번역입니다. 둘의 내용이 다르면
+   한국어 본문이 우선합니다.
+
+------------------------------------------------------------------------------
+
+ArgusQuery Terms of Use
+Copyright (c) 2026 sizzlei. All rights reserved.
+
+ArgusQuery (the "Software") is not open-source software. By installing or using
+the Software you agree to these terms.
+
+1. Permission
+   The copyright holder grants individuals and organizations a non-exclusive,
+   non-transferable right to install and use the Software free of charge.
+
+2. Restrictions
+   Without written permission from the copyright holder you may not:
+   a) copy the Software and distribute, sell, rent or re-host it for others.
+      Sharing the official download address
+      (https://github.com/sizzlei/argusQuery-app/releases) is allowed;
+   b) modify the Software or create derivative works based on it;
+   c) reverse engineer, decompile or disassemble the Software, except to the
+      extent that applicable law expressly permits it;
+   d) remove or alter the copyright notices of the Software or these terms.
+
+3. Third-party components
+   The Software includes open-source components, each governed by its own
+   license as listed in THIRD_PARTY_NOTICES.md. These terms do not limit the
+   rights those licenses grant.
+
+4. Disclaimer of warranty
+   The Software is provided "as is", without warranty of any kind, express or
+   implied, including merchantability, fitness for a particular purpose and
+   non-infringement.
+
+5. Limitation of liability
+   To the maximum extent permitted by applicable law, the copyright holder is
+   not liable for any damages arising from the use of or inability to use the
+   Software, including loss or alteration of database data and interruption of
+   work. Statements you run against a database, and their results, are your
+   responsibility.
+
+6. Termination
+   Your permission ends automatically if you breach these terms, and you must
+   then delete the Software.
+
+7. Changes
+   New versions of the Software may come with new terms.
+
+8. Governing language
+   The Korean text of these terms governs; the English text is a translation.
+   If the two differ, the Korean text prevails.
