@@ -402,3 +402,15 @@
   .aq-btn { justify-content: center; }
   .aq-link { align-self: flex-start; }
 }
+
+/* ───── Release pages (releases.mjs · ReleaseDownloads.vue, PG-006) ───── */
+.vp-doc .aq-rel-meta { margin: 4px 0 16px; color: var(--vp-c-text-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.aq-rel-dl { margin: 0 0 28px; }
+.aq-rel-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.aq-rel-links { margin: 12px 0 0; font-size: 14px; color: var(--vp-c-text-2); }
+.aq-rel-links a { color: var(--vp-c-brand-1); text-decoration: underline; text-underline-offset: 2px; }
+.aq-rel-links .sep { margin: 0 8px; color: var(--vp-c-divider); }
+@media (max-width: 520px) {
+  .aq-rel-buttons .VPButton { flex: 1 1 100%; text-align: center; }
+}
+.aq-rel-dl .VPButton { text-decoration: none; }

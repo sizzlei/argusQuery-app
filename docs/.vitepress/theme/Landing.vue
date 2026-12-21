@@ -40,6 +40,7 @@ const { frontmatter, lang } = useData();
 const L = computed(() => frontmatter.value.landing as Landing);
 const repo = 'https://github.com/sizzlei/argusQuery-app';
 const releases = `${repo}/releases/latest`;
+const relHref = computed(() => withBase(lang.value.toLowerCase().startsWith('ko') ? '/ko/releases' : '/en/releases'));
 const docsHref = computed(() => withBase(lang.value.toLowerCase().startsWith('ko') ? '/ko/guide' : '/en/guide'));
 // Fixed asset names, no version (PG-R14 (가)). Without JS, or on a system we
 // can't tell, the button opens the latest release page.
@@ -216,7 +217,7 @@ onBeforeUnmount(() => io?.disconnect());
           <nav :aria-label="L.links.label">
             <a :href="docsHref">{{ L.links.docs }}</a>
             <!-- Outside links carry ↗, as in the top bar. -->
-            <a :href="`${repo}/releases`">{{ L.links.releases }}<span aria-hidden="true">↗</span></a>
+            <a :href="relHref">{{ L.links.releases }}</a>
             <a :href="`${repo}/blob/main/LICENSE`">{{ L.links.terms }}<span aria-hidden="true">↗</span></a>
             <a :href="`${repo}/blob/main/THIRD_PARTY_NOTICES.md`">{{ L.links.notices }}<span aria-hidden="true">↗</span></a>
             <a :href="`${repo}/issues`">{{ L.links.issues }}<span aria-hidden="true">↗</span></a>

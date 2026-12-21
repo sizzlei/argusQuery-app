@@ -63,7 +63,7 @@ function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
     const pages = readdirSync(gd).filter((n) => n.endsWith('.md')).sort();
     if (pages.length) items.push({ text: groups[lang][g], items: pages.map((n) => ({ text: title(join(gd, n)), link: link(`${g}/${n}`) })) });
   }
-  for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md' && n !== 'guide.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });
+  for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md' && n !== 'guide.md' && n !== 'releases.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });
   return items;
 }
 
@@ -71,14 +71,14 @@ function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
 const nav = (lang: Lang): DefaultTheme.NavItem[] =>
   lang === 'ko'
     ? [
-        { text: '설명서', link: '/ko/guide', activeMatch: '^/ko/(?!$)' },
-        { text: '릴리스', link: `${repo}/releases` },
+        { text: '설명서', link: '/ko/guide', activeMatch: '^/ko/(?!$|releases)' },
+        { text: '릴리스', link: '/ko/releases', activeMatch: '^/ko/releases' },
         { text: '이용 약관', link: `${repo}/blob/main/LICENSE` },
         { text: '제3자 고지', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ]
     : [
-        { text: 'Docs', link: '/en/guide', activeMatch: '^/en/(?!$)' },
-        { text: 'Releases', link: `${repo}/releases` },
+        { text: 'Docs', link: '/en/guide', activeMatch: '^/en/(?!$|releases)' },
+        { text: 'Releases', link: '/en/releases', activeMatch: '^/en/releases' },
         { text: 'Terms of use', link: `${repo}/blob/main/LICENSE` },
         { text: 'Third-party notices', link: `${repo}/blob/main/THIRD_PARTY_NOTICES.md` },
       ];
@@ -102,7 +102,7 @@ export default defineConfig({
   cleanUrls: true,
   markdown: { anchor: { slugify } },
   lastUpdated: false,
-  srcExclude: ['README.md', 'node_modules/**'],
+  srcExclude: ['README.md', 'node_modules/**', 'release-notes/**'],
   // Links to pages held back by sync.mjs --hold (not public yet).
   // Links are relative (./passwords, ../connections/passwords.md): match the page's own name.
   ignoreDeadLinks: held.map((p) => new RegExp(`(^|/)${p.replace(/^.*\//, '').replace(/\.md$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.md)?(#.*)?$`)),

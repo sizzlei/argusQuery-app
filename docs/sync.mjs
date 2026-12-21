@@ -11,7 +11,8 @@
 //   text, so the public site has no link to a page it doesn't serve
 // - the drafts' start page index.md becomes guide.md (the docs home); the
 //   site's own index.md of each language is the landing page and is kept
-// - pages of a language that are no longer in the drafts are deleted
+// - pages of a language that are no longer in the drafts are deleted (not the
+//   landing index.md, nor releases.md, which releases.mjs makes)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,6 +74,8 @@ export function escapeAngles(md) {
 
 /** The landing page of each language (site-owned, never from the drafts). */
 const LANDING = 'index.md';
+// Release pages are made by releases.mjs from release-notes/, not from the drafts.
+const RELEASES = 'releases.md';
 
 /** Links to the drafts' start page (…/index.md) point at guide.md on the site. */
 export function toGuide(md) {
@@ -93,7 +96,7 @@ for (const lang of ['ko', 'en']) {
     keep.add(target);
     copied++;
   }
-  if (existsSync(to)) for (const page of pages(to)) if (!keep.has(page) && page !== LANDING) rmSync(join(to, page));
+  if (existsSync(to)) for (const page of pages(to)) if (!keep.has(page) && page !== LANDING && page !== RELEASES) rmSync(join(to, page));
 }
 writeFileSync(join(here, '.vitepress', 'held.json'), JSON.stringify(hold, null, 2) + '\n');
 console.log(`copied ${copied} page(s) from ${relative(process.cwd(), src) || '.'}${hold.length ? `, held: ${hold.join(', ')}` : ''}`);
