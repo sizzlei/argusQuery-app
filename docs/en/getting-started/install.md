@@ -18,6 +18,7 @@ Get the file for your operating system from [GitHub Releases](https://github.com
 
 - Each zip contains the app with the terms of use (`LICENSE`) and the third-party notices (`THIRD_PARTY_NOTICES.md`).
 - Check a download against the `.sha256` file of the same name (macOS `shasum -a 256 <file>` · Windows `certutil -hashfile <file> SHA256`).
+- What changed in each release, and older files: [Releases](../releases.md).
 
 ## macOS
 
@@ -40,7 +41,7 @@ On first run you see **Set a master password**. Saved database passwords are enc
 
 ## Update
 
-This version has no automatic update. Download the new version as above and replace the app (macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**). On macOS you may need to repeat step 3 the first time you open the new app.
+To update, download the new version as above and replace the app (macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**). On macOS you may need to repeat step 3 the first time you open the new app.
 
 Connection definitions, settings, query history and saved passwords live outside the app (macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`), so they stay when you replace the app.
 

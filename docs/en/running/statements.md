@@ -28,7 +28,7 @@ A tab with a connection has a one-row toolbar under the tab row. Icon buttons ha
 | **Run** (▶) | Runs the current statement (or the selection) — macOS `⌘Enter` · Windows `Ctrl+Enter`. While running, the same spot becomes **Cancel** (■ with a spinning ring) and the elapsed time appears beside it (`⌘.` · `Ctrl+.`) |
 | **▾** (Run options) | **Current statement** · **Selection only** · **Whole script** (`⇧⌘Enter` · `Ctrl+Shift+Enter`) |
 | **Plan** | Execution plan of the statement at the cursor (`⌥⌘E` · `Ctrl+Alt+E`) |
-| Connection box | Engine icon · connection name · environment label — click to change this tab's connection (`⇧⌘L` · `Ctrl+Shift+L`). Long names are shortened; the tooltip shows the full name and server version |
+| Connection box | Engine icon · connection name · environment label — click to change this tab's connection (`⇧⌘L` · `Ctrl+Shift+L`). Picking one connects right away (you're asked for the password then if needed). Long names are shortened; the tooltip shows the full name and server version |
 | DB box | This tab's current database (the **schema** in PostgreSQL and Oracle) — see "Current database" |
 | Version badge | Engine and server version (as the database reports it) |
 | **AutoCommit** switch | Commit mode — on (the default) commits each statement right away; off is manual commit ([Commits and transactions](./transactions.md)). With uncommitted writes, **Uncommitted N** · **Rollback** · **Commit** appear beside it. Not shown in DocumentDB tabs |

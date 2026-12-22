@@ -18,6 +18,7 @@ version: 0.0.1
 
 - zip에는 앱과 함께 이용 약관(`LICENSE`) · 제3자 고지(`THIRD_PARTY_NOTICES.md`)가 들어 있습니다.
 - 같은 이름의 `.sha256` 파일로 내려받은 파일이 온전한지 확인할 수 있습니다(macOS `shasum -a 256 <파일>` · Windows `certutil -hashfile <파일> SHA256`).
+- 판마다 바뀐 점과 이전 판 파일은 [릴리스](../releases.md)에 있습니다.
 
 ## macOS
 
@@ -40,7 +41,7 @@ version: 0.0.1
 
 ## 업데이트
 
-이 버전에는 자동 업데이트가 없습니다. 새 버전을 위처럼 내려받아 앱(macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**)을 바꿔 넣습니다. macOS는 새 앱을 처음 열 때 위 3단계를 다시 할 수 있습니다.
+새 버전은 위처럼 내려받아 앱(macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**)을 바꿔 넣습니다. macOS는 새 앱을 처음 열 때 위 3단계를 다시 할 수 있습니다.
 
 연결 정의 · 설정 · 쿼리 이력 · 저장한 비밀번호는 앱 밖(macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`)에 있어서 앱을 바꿔도 그대로 남습니다.
 
