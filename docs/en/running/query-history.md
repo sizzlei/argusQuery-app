@@ -1,11 +1,11 @@
 ---
 title: Query history
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Query history
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 Statements you run are kept with their connection, database, time and result — **on this computer only**. Nothing is sent to a server.
 

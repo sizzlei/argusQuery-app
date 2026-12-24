@@ -1,17 +1,17 @@
 ---
 title: ArgusQuery 설명서
-version: 0.0.1
+version: 1.1.0
 ---
 
 # ArgusQuery 설명서
 
-> 대상 버전: 0.0.1 이상 · 엔진: MySQL · PostgreSQL · Oracle · DocumentDB
+> 대상 버전: 1.1.0 이상 · 엔진: MySQL · PostgreSQL · Oracle · DocumentDB
 
 ArgusQuery는 MySQL · PostgreSQL · Oracle · DocumentDB에 연결해 문장을 실행하고 결과를 보는 데스크톱 앱입니다(macOS · Windows).
 
-- **연결은 이 PC에만 저장합니다.** 서버와 동기화하지 않습니다.
+- **연결은 두 가지로 씁니다.** 직접 등록한 연결은 이 PC에만 저장하고, [Argus 통합 모드](./argus/integration-mode.md)에서는 Argus가 내준 접속 목록과 비밀번호를 받아 씁니다.
 - **DB가 돌려준 값을 그대로 보여 줍니다.** 숫자에 천 단위 쉼표를 넣거나 날짜를 바꾸지 않고, 오류 메시지도 DB 원문 그대로입니다.
-- **SQL과 DocumentDB를 한 창에서** 다룹니다. DocumentDB는 `find` · `aggregate` 같은 mongosh 컬렉션 메서드와 명령 문서(JSON) · `use` · `show collections` 같은 셸 명령 일부를 실행합니다.
+- **SQL과 DocumentDB를 한 창에서** 다룹니다. DocumentDB 탭은 mongosh 셸입니다 — 셸 메서드와 일반 JavaScript를 그대로 씁니다.
 
 ## 지원 엔진
 
@@ -27,11 +27,12 @@ Aurora는 같은 칸으로 연결하지만 아직 시험하지 않았습니다 �
 ## 여기서 시작
 
 - [설치](./getting-started/install.md) · [첫 문장 실행하기](./getting-started/first-query.md)
-- [수동 연결 등록](./connections/manual-connection.md)
+- [수동 연결 등록](./connections/manual-connection.md) · [Argus 통합 모드](./argus/integration-mode.md) · [Argus 연결 쓰기](./argus/argus-connections.md)
 - [마스터 비밀번호와 툴 잠금](./connections/passwords.md)
 - [환경 라벨](./connections/environment-labels.md) · [연결 내보내기 · 가져오기](./connections/import-export.md)
-- [문장 실행](./running/statements.md) · [커밋 · 트랜잭션](./running/transactions.md) · [결과 보기](./results/grid.md) · [결과 내보내기](./results/export.md)
+- [문장 실행](./running/statements.md) · [커밋 · 트랜잭션](./running/transactions.md) · [SQL 파일 실행](./running/sql-file.md) · [결과 보기](./results/grid.md) · [결과 내보내기](./results/export.md)
 - [DocumentDB 실행](./running/documentdb.md) · [쿼리 이력](./running/query-history.md) · [셀 고르기 · 복사 · 셀 상세](./results/cell-detail-and-copy.md)
+- [실행계획](./diagnostics/execution-plans.md) · [세션](./diagnostics/sessions.md) · [데드락](./diagnostics/deadlocks.md)
 - [운영 DB를 다룰 때](./concepts/production-databases.md)
 - [호환성](./compatibility.md) — 시험한 DB 버전 · 운영체제 · 엔진별로 알아 둘 점
 - [문제 해결](./troubleshooting.md)

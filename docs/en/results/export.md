@@ -1,11 +1,11 @@
 ---
 title: Export results
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Export results
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 Write a result to a file, as **CSV** or **INSERT statements** (**insertMany statements** for DocumentDB). There are four ways to open the **Export result** dialog:
 
@@ -30,7 +30,7 @@ Results without rows (UPDATE, DDL and so on) have no button. JSON isn't availabl
 - Click **Export** and the dialog closes; progress shows in a notification at the bottom right. **Cancel** there stops it. If it's cancelled or fails, the partial file is deleted (an existing file with the same name is left alone).
 - When it finishes, use **Show in folder** in the notification to find the file.
 - For DocumentDB **insertMany statements**, the statement runs again to read the documents with their types (ObjectId, dates, decimals) — documents changed meanwhile may be included, and **Fetch next 500 rows** on the open result is closed.
-- If the result cursor is already closed (another statement ran on the same connection), the statement runs again to get the whole result — you're told that rows changed since may be included.
+- If the result cursor is already closed (another statement ran in the same tab), the statement runs again to get the whole result — you're told that rows changed since may be included.
 
 ## CSV
 

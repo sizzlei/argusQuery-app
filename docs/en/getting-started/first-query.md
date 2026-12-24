@@ -1,11 +1,11 @@
 ---
 title: Run your first statement
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Run your first statement
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 From adding a connection to seeing a result. The example uses a development MySQL database.
 
@@ -29,7 +29,7 @@ Every field is described in [Add a manual connection](../connections/manual-conn
 ## 2. Use the connection in a tab
 
 - If there's no editor tab, open a **New SQL tab**.
-- Double-click the connection under **My connections** (or select it and press Enter). It connects and is used in the current tab. A connected row gets a green dot at the far left; the letter tile before the name (`My` · `Pg` · `Or` · `{}`) is the engine.
+- Double-click the connection under **My connections** (or select it and press Enter) to connect — in the current tab if it's empty, otherwise in a new tab. A connected row gets a green dot at the far left; the letter tile before the name (`My` · `Pg` · `Or` · `{}`) is the engine.
 - When the **toolbar** under the tab shows the connection name, label and database, you're ready.
 
 ## 3. Run a statement

@@ -1,11 +1,11 @@
 ---
 title: Master password and app lock
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Master password and app lock
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 ArgusQuery asks for your **master password once when it starts** and **locks itself** when you're away. Running queries and open connections continue while it's locked.
 
@@ -19,6 +19,9 @@ The first time you start the app, you see **Set a master password** (at least 8 
 ## Every start — unlock
 
 The first screen is **Open ArgusQuery**. Enter your master password and click **Open**; saved connection passwords are then used without asking.
+
+- After unlocking, the start screen for choosing a mode (**Argus integration mode** · **Local mode**) appears — skipped if you turned on **Start in this mode next time** ([Argus integration mode](../argus/integration-mode.md)).
+- Passwords for Argus connections aren't kept in this store — they're fetched from Argus each time you connect.
 
 - A wrong entry shows "Incorrect (n)." **After 5 wrong tries** you have to wait before trying again, and the wait grows if you keep getting it wrong (it carries over when you restart the app).
 

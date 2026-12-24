@@ -3,8 +3,6 @@ title: Running DocumentDB
 version: 1.1.0
 ---
 
-<!-- Review note: pending — replaces en/running/documentdb.md once DEV-077 (full mongosh) is QA `완료` and committed. Public pages to update with it: running/statements.md (the "DocumentDB tab" row · the ## DocumentDB section "general JavaScript doesn't run") · index.md · compatibility.md (DocumentDB row "a subset of methods") -->
-
 # Running DocumentDB
 
 > Applies to: 1.1.0 and later · Engine: DocumentDB

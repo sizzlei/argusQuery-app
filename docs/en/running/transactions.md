@@ -1,12 +1,11 @@
 ---
 title: Commits and transactions
-version: 0.0.1
+version: 1.1.0
 ---
-
 
 # Commits and transactions
 
-> Applies to: 0.0.1 and later · Engines: MySQL · PostgreSQL · Oracle (not in DocumentDB tabs)
+> Applies to: 1.1.0 and later · Engines: MySQL · PostgreSQL · Oracle (not in DocumentDB tabs)
 
 ## Tabs and sessions
 
@@ -21,7 +20,7 @@ Each SQL tab has its own database session. Tabs on the same connection don't sha
 - While a statement runs in one tab, other tabs on the same connection can still run.
 - A new tab on the same connection doesn't ask for the password again. The password you entered stays in app memory only, until you disconnect.
 - A connection can have up to **16** sessions. Past that, close tabs you aren't using.
-- DocumentDB tabs have no separate session; they share the connection. A database chosen with `use` is per tab.
+- DocumentDB tabs share the connection — while one tab runs, other DocumentDB tabs on the same connection wait until it's done ("A statement is already running on this connection."). The database chosen with `use` and the mongosh shell's variables are per tab ([Running DocumentDB](./documentdb.md)).
 
 ### In Diagnostics › Sessions
 

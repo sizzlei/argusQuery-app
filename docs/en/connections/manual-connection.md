@@ -1,13 +1,13 @@
 ---
 title: Add a manual connection
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Add a manual connection
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
-A connection (name · engine · host · port · user · environment label · TLS) is **stored only on this computer** and isn't synced to a server. Passwords are never written to the connection file ([Saved passwords](./passwords.md)).
+Manual connections work in **both Local mode and Argus integration mode** (**My connections** in the tree). A connection (name · engine · host · port · user · environment label · TLS) is **stored only on this computer** and isn't synced to a server. For databases Argus provides, see [Using Argus connections](../argus/argus-connections.md). Passwords are never written to the connection file ([Saved passwords](./passwords.md)).
 
 ## Fields
 

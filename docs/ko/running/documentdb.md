@@ -3,7 +3,6 @@ title: DocumentDB 실행
 version: 1.1.0
 ---
 
-
 # DocumentDB 실행
 
 > 대상 버전: 1.1.0 이상 · 엔진: DocumentDB

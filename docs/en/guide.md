@@ -1,17 +1,17 @@
 ---
 title: ArgusQuery docs
-version: 0.0.1
+version: 1.1.0
 ---
 
 # ArgusQuery docs
 
-> Applies to: 0.0.1 and later · Engines: MySQL · PostgreSQL · Oracle · DocumentDB
+> Applies to: 1.1.0 and later · Engines: MySQL · PostgreSQL · Oracle · DocumentDB
 
 ArgusQuery is a desktop app (macOS · Windows) for connecting to MySQL, PostgreSQL, Oracle, and DocumentDB, running statements, and reading the results.
 
-- **Connections are stored only on this computer.** They aren't synced to a server.
+- **Two ways to connect.** Connections you add yourself are stored only on this computer; in [Argus integration mode](./argus/integration-mode.md) you use the connection list and passwords Argus provides.
 - **Values are shown exactly as the database returned them.** No thousands separators, no reformatted dates — error messages are the database's own text too.
-- **SQL and DocumentDB in one window.** For DocumentDB you run mongosh collection methods such as `find` and `aggregate`, command documents (JSON), and a few shell commands such as `use` and `show collections`.
+- **SQL and DocumentDB in one window.** A DocumentDB tab is a mongosh shell — use shell methods and general JavaScript as they are.
 
 ## Supported engines
 
@@ -27,12 +27,12 @@ Aurora connects with the same fields but hasn't been tested yet — see [Compati
 ## Start here
 
 - [Install](./getting-started/install.md) · [Run your first statement](./getting-started/first-query.md)
-- [Add a manual connection](./connections/manual-connection.md)
+- [Add a manual connection](./connections/manual-connection.md) · [Argus integration mode](./argus/integration-mode.md) · [Using Argus connections](./argus/argus-connections.md)
 - [Master password and app lock](./connections/passwords.md)
 - [Environment labels](./connections/environment-labels.md) · [Export and import connections](./connections/import-export.md)
-- [Run statements](./running/statements.md) · [Commits and transactions](./running/transactions.md) · [Read results](./results/grid.md) · [Export results](./results/export.md)
-
+- [Run statements](./running/statements.md) · [Commits and transactions](./running/transactions.md) · [Run SQL file](./running/sql-file.md) · [Read results](./results/grid.md) · [Export results](./results/export.md)
 - [Running DocumentDB](./running/documentdb.md) · [Query history](./running/query-history.md) · [Select, copy and cell detail](./results/cell-detail-and-copy.md)
+- [Execution plans](./diagnostics/execution-plans.md) · [Sessions](./diagnostics/sessions.md) · [Deadlocks](./diagnostics/deadlocks.md)
 - [Working with production databases](./concepts/production-databases.md)
 - [Compatibility](./compatibility.md) — tested database versions, operating systems and engine notes
 - [Troubleshooting](./troubleshooting.md)

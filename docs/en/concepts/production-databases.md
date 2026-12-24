@@ -1,11 +1,11 @@
 ---
 title: Working with production databases
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Working with production databases
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 ## The app doesn't block writes
 
@@ -15,6 +15,8 @@ ArgusQuery doesn't block UPDATE, DELETE, or DDL, or open a connection read-only 
 
 - **Environment label**: a connection labeled `prod` shows red with the label name on the tab's top line, the toolbar, and the list badge. Check which database each tab is on.
 - **Save password off by default**: connections labeled `prod` don't save their password unless you turn it on ([Saved passwords](../connections/passwords.md)).
+- **Plans after running off by default**: on connections treated as production, `EXPLAIN ANALYZE` (which really runs the statement) is off. Turn on **Settings › Execution plan › Use EXPLAIN ANALYZE on production connections too** to use it — then even read statements ask before running ([Execution plans](../diagnostics/execution-plans.md)).
+- **Argus connections**: in [Argus integration mode](../argus/integration-mode.md), Argus decides whether production databases are visible, and the app applies the production label and the defaults above to environments Argus treats as production. DocumentDB always connects over TLS.
 - **Raw values**: results and errors are the database's own text, so you never judge from a value the app has reformatted.
 
 ## What you should do

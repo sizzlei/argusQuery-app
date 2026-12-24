@@ -1,11 +1,11 @@
 ---
 title: 설치
-version: 0.0.1
+version: 1.1.0
 ---
 
 # 설치
 
-> 대상 버전: 0.0.1 이상 · macOS · Windows
+> 대상 버전: 1.1.0 이상 · macOS · Windows
 
 ## 내려받기
 
@@ -43,7 +43,9 @@ version: 0.0.1
 
 새 버전은 위처럼 내려받아 앱(macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**)을 바꿔 넣습니다. macOS는 새 앱을 처음 열 때 위 3단계를 다시 할 수 있습니다.
 
-연결 정의 · 설정 · 쿼리 이력 · 저장한 비밀번호는 앱 밖(macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`)에 있어서 앱을 바꿔도 그대로 남습니다.
+연결 정의 · 설정 · 쿼리 이력 · 저장한 비밀번호, Argus 서버 주소 · 사용자 폴더 · 이 PC 설정은 앱 밖(macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`)에 있고, Argus 로그인은 OS 키체인에 있어서 앱을 바꿔도 그대로 남습니다.
+
+1.0.0에서 바꿔 넣고 처음 켜면 잠금을 푼 뒤 **어떤 방식으로 시작할까요?** 화면이 나옵니다 — 지금처럼 쓰려면 **로컬 모드**를 고르세요([Argus 통합 모드](../argus/integration-mode.md)).
 
 ## 지우기
 

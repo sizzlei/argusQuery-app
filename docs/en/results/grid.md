@@ -1,11 +1,11 @@
 ---
 title: Read results
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Read results
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 ## Exactly what the database returned
 
@@ -28,7 +28,7 @@ The first **1,000 rows** (your setting) are read and shown. If there are more, t
 - If reading fails, "Stopped at N rows — couldn't fetch" appears with the database's error text; the rows read so far stay.
 - Change how many rows are read first in **Settings › Results › Rows fetched first** (100 · 500 · 1,000 · 5,000 · **No limit**). With **No limit**, running a single statement reads to the end (results of a multi-statement run show the first rows only). The statement isn't changed — no `LIMIT` is added; only the first part is read and the rest waits for the next fetch.
 - Very many rows take time and memory. Fetch what you need; for everything, [Export results](./export.md) reads to the end on the server and writes a file.
-- If you run another statement on the same connection, the earlier result's remaining rows can no longer be fetched ("The result was closed. Run the statement again."). Run that statement again.
+- If you run another statement in the same tab, the earlier result's remaining rows can no longer be fetched ("The result was closed. Run the statement again."). Run that statement again.
 
 ## Column width and pinning
 

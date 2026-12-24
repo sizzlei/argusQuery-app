@@ -1,11 +1,11 @@
 ---
 title: Environment labels
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Environment labels
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 An environment label shows, by name and color, which environment a connection is. It appears on the tab's top line, the toolbar, the connection list, and the status bar. **It doesn't block anything** ([Working with production databases](../concepts/production-databases.md)).
 
@@ -30,8 +30,12 @@ Open Settings with the gear button at the right of the top bar, **File › Setti
 
 - **Name**: 1–20 characters. Two names that differ only in case aren't allowed. Tabs and badges show this name as is.
 - **Color**: Gray · Yellow · Red · Purple · Teal · Pink · Brown. Each is tuned to stay readable in both dark and light themes. A gray label shows only its name, with no color on the top line or bar.
-- **Treat as production**: connections with this label start with **Save password** off. Writes aren't blocked. Only `prod` has it on at first.
+- **Treat as production**: connections with this label start with **Save password** off, and plans after running (`EXPLAIN ANALYZE`) are off by default too ([Execution plans](../diagnostics/execution-plans.md)). Writes aren't blocked. Only `prod` has it on at first.
 - The **Used by** column shows how many manual connections use the label.
+
+## Labels on Argus connections
+
+In [Argus integration mode](../argus/integration-mode.md), the label and production handling of Argus connections are set in Argus. In **Argus environment mapping** at the bottom of this screen, choose which label each server environment shows as — at first, the label with the same name as the server's, or no label if there's none. An environment Argus treats as production takes only labels treated as production. This section is hidden in Local mode.
 
 ## When you delete a label
 

@@ -1,11 +1,11 @@
 ---
 title: Export and import connections
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Export and import connections
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 Export manual connection definitions to a file to share them with teammates or move them to another computer. **Passwords are never written to the file.**
 
@@ -19,6 +19,7 @@ Export manual connection definitions to a file to share them with teammates or m
 | --- | --- |
 | Connection name · engine · host · port · default database · user · TLS · timeout, the environment label each connection uses (name · color · treat as production), folder location | Passwords, Argus connections, values used only on this computer (internal IDs, expanded state, etc.) |
 
+- Argus connections aren't included — the person receiving the file gets them in [Argus integration mode](../argus/integration-mode.md). Your folders and settings on this computer aren't included either.
 - The file is created readable only by your account on this computer. It contains user names and hosts, so check who you share it with.
 
 ## Import

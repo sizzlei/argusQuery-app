@@ -1,11 +1,11 @@
 ---
 title: Troubleshooting
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Troubleshooting
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 Error messages are shown exactly as the database or driver returned them. These are the common cases.
 
@@ -33,9 +33,9 @@ Error messages are shown exactly as the database or driver returned them. These 
 
 | You see | What to do |
 | --- | --- |
-| "Not connected. Connect first." | Double-click the connection under **My connections** to use it in the tab |
-| "A statement is already running on this connection." | One statement at a time per connection — wait or **Cancel query**, then run again |
-| "The result was closed. Run the statement again." | Another statement ran on the same connection, so the earlier result can't fetch more rows. Run that statement again |
+| "No connection — choose one" | Pick one in the toolbar connection box, or double-click a connection in the tree (opens in a new tab) |
+| "A statement is already running on this connection." | A statement is running in this tab (for DocumentDB, in another tab on the same connection) — wait or **Cancel**, then run again. SQL tabs can run in other tabs |
+| "The result was closed. Run the statement again." | Another statement ran in the same tab, so the earlier result can't fetch more rows. Run that statement again |
 | An Oracle block runs cut off in the middle | End the block with a line containing only `/` |
 
 ## DocumentDB
@@ -44,9 +44,23 @@ Error messages are shown exactly as the database or driver returned them. These 
 | --- | --- |
 | "No current database. Run use &lt;db> first." | Add `use <db>` at the top of the tab, set the connection's **Default database**, or add `"$db"` to the command document |
 | `show collections` returns zero rows and the current database is `admin` | `use` another database. `admin` usually has no collections |
-| "Unsupported shell command: …" | Variables, loops, and syntax like `db.<collection>.find()` don't run yet. Write a command document like the example in the error |
+| "Unsupported shell command: …" in Run SQL file | A file run doesn't go through the mongosh shell, so variables, loops and some methods don't work — run it in an editor tab ([Run SQL file](./running/sql-file.md#documentdb)) |
+| "Shell methods that touch files on this PC don't run here" · "Connections change in the app …" · "Change streams (watch) don't run here" | Methods the app blocks — [Running DocumentDB](./running/documentdb.md) |
 | "Couldn't read the command document: invalid JSON input" | The command document isn't valid JSON — put keys and strings in double quotes (`{"find": "products"}`; `{find: "products"}` doesn't work). The part after the colon is the driver's own text |
 | "A DocumentDB command must be a JSON document" | The command document doesn't start with `{`. Write a `{…}` command document or a shell command such as `use` or `show collections` |
+
+## Argus integration mode
+
+| You see | What to do |
+| --- | --- |
+| Can't reach the server · That isn't an answer from an Argus server | Check the server address and VPN — account menu › **Change server address…** |
+| You don't have permission to use ArgusQuery | Ask your Argus admin for permission, then **Check again** |
+| Your Argus sign-in ended | **Sign in again** — open tabs and connections keep working |
+| Sync failed · list from N min ago | Argus isn't answering, so the last list is in use. It comes back at the next sync |
+| This database only accepts TLS connections | **Connect with TLS** on the failure card |
+| Couldn't sign in with the password from Argus | Retrying won't help — choose another account or check the account in Argus |
+
+More: [Argus integration mode](./argus/integration-mode.md) · [Using Argus connections](./argus/argus-connections.md)
 
 ## Display
 

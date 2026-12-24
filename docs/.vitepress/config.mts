@@ -37,11 +37,16 @@ const slugify = (str: string): string =>
 
 type Lang = 'ko' | 'en';
 const groups: Record<Lang, Record<string, string>> = {
-  ko: { 'getting-started': '시작하기', connections: '연결', running: '실행', results: '결과', diagnostics: '진단', concepts: '이해하기' },
-  en: { 'getting-started': 'Getting started', connections: 'Connections', running: 'Running statements', results: 'Results', diagnostics: 'Diagnostics', concepts: 'Concepts' },
+  ko: { 'getting-started': '시작하기', connections: '연결', argus: 'Argus 통합 모드', running: '실행', results: '결과', diagnostics: '진단', concepts: '이해하기' },
+  en: { 'getting-started': 'Getting started', connections: 'Connections', argus: 'Argus integration', running: 'Running statements', results: 'Results', diagnostics: 'Diagnostics', concepts: 'Concepts' },
 };
-// diagnostics/: the diagnostics pages (plan · sessions · deadlocks, v1.1.0) — the group shows once the folder exists.
-const order = ['getting-started', 'connections', 'running', 'results', 'diagnostics', 'concepts'];
+// argus/: Argus integration mode · diagnostics/: plans, sessions, deadlocks (v1.1.0).
+const order = ['getting-started', 'connections', 'argus', 'running', 'results', 'diagnostics', 'concepts'];
+// Pages that read in a set order within their group (the rest follow by name).
+const lead: Record<string, string[]> = {
+  argus: ['integration-mode.md', 'argus-connections.md'],
+  diagnostics: ['execution-plans.md', 'sessions.md', 'deadlocks.md'],
+};
 
 function title(file: string): string {
   const m = /^---\r?\n[\s\S]*?^title:\s*(.+)$/m.exec(readFileSync(file, 'utf8'));
@@ -61,7 +66,9 @@ function sidebar(lang: Lang): DefaultTheme.SidebarItem[] {
   for (const g of order) {
     const gd = join(dir, g);
     if (!existsSync(gd) || !statSync(gd).isDirectory()) continue;
-    const pages = readdirSync(gd).filter((n) => n.endsWith('.md')).sort();
+    const first = lead[g] ?? [];
+    const rank = (n: string) => (first.includes(n) ? first.indexOf(n) : first.length);
+    const pages = readdirSync(gd).filter((n) => n.endsWith('.md')).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
     if (pages.length) items.push({ text: groups[lang][g], items: pages.map((n) => ({ text: title(join(gd, n)), link: link(`${g}/${n}`) })) });
   }
   for (const n of readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'index.md' && n !== 'guide.md' && n !== 'releases.md').sort()) items.push({ text: title(join(dir, n)), link: link(n) });

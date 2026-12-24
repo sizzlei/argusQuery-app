@@ -1,11 +1,11 @@
 ---
 title: Install
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Install
 
-> Applies to: 0.0.1 and later · macOS · Windows
+> Applies to: 1.1.0 and later · macOS · Windows
 
 ## Download
 
@@ -43,7 +43,9 @@ On first run you see **Set a master password**. Saved database passwords are enc
 
 To update, download the new version as above and replace the app (macOS **ArgusQuery.app** · Windows **ArgusQuery.exe**). On macOS you may need to repeat step 3 the first time you open the new app.
 
-Connection definitions, settings, query history and saved passwords live outside the app (macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`), so they stay when you replace the app.
+Connection definitions, settings, query history and saved passwords, plus the Argus server address, your folders and settings on this computer, live outside the app (macOS `~/Library/Application Support/ArgusQuery` · Windows `%AppData%\ArgusQuery`), and your Argus sign-in is in the OS keychain, so they stay when you replace the app.
+
+The first time you open it after replacing 1.0.0, the **How do you want to start?** screen appears after you unlock — to keep working as before, choose **Local mode** ([Argus integration mode](../argus/integration-mode.md)).
 
 ## Uninstall
 

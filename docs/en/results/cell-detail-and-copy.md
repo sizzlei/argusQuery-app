@@ -1,11 +1,11 @@
 ---
 title: Select, copy and cell detail
-version: 0.0.1
+version: 1.1.0
 ---
 
 # Select, copy and cell detail
 
-> Applies to: 0.0.1 and later · Engines: all
+> Applies to: 1.1.0 and later · Engines: all
 
 ## Select cells
 
