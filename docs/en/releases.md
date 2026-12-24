@@ -9,7 +9,57 @@ outline: [2, 2]
 
 What changed in each release, with its downloads. The newest is at the top. The same notes are on GitHub Releases.
 
-## v1.1.0 <Badge type="tip" text="Latest" /> {#v1.1.0}
+## v1.1.1 <Badge type="tip" text="Latest" /> {#v1.1.1}
+
+<p class="aq-rel-meta">2026-12-24 · Result pane view · session table</p>
+
+<ReleaseDownloads tag="v1.1.1" />
+
+You can choose the result pane's text size and row height, and sort, search and pin details in the session table. EXPLAIN ANALYZE now runs only after you've seen the plan with EXPLAIN.
+
+### Updating
+
+- Download the new release from [Releases](https://github.com/sizzlei/argusQuery-app/releases) and replace the app. Asset names and how to check them are the same as in v1.1.0 ([Install](/en/getting-started/install)).
+- Your connections, settings, history, saved passwords and Argus sign-in stay.
+
+### New
+
+**Result pane**
+- Settings › Results › **Text size** · **Row height** (Compact · Normal · Roomy) — what you choose shows right away in the **Preview** inside Settings. It applies to the result table, row numbers, headers, cell detail, messages and the JSON view, and column widths follow the text size.
+
+**Session table** (drawer Sessions · session tab)
+- Click a column header to sort — ascending ▲ · descending ▼ · original order. Numbers sort as numbers, empty values always go last, and time columns start descending. Sorting stays after auto refresh.
+- **Find sessions** — filters by text across visible and hidden columns and highlights the matches (`n / total`). It works together with the chips, Hide Sleep and sorting, and stays after a refresh. `⌘F` (`Ctrl+F` on Windows) in the table goes to the search box; Esc clears it.
+- Session details are **pinned** apart from the table — a panel to the right when there's room, below the table when narrow (the drawer). Drag the divider to resize (remembered) and collapse or expand it. Moving through rows with ↑↓ updates the details, and the chosen session stays chosen through refreshes. A session that leaves the list keeps its last values as `Ended · {time}`.
+
+### Changes
+
+- **EXPLAIN ANALYZE only after EXPLAIN** — `⌥⌘E` always gets the EXPLAIN plan first, and the drawer's `EXPLAIN ANALYZE` works only when that statement's EXPLAIN plan is there ("See the plan with EXPLAIN first — ANALYZE actually runs the statement."). A different statement goes back to EXPLAIN. In v1.1.0, choosing ANALYZE beforehand made `⌥⌘E` run the statement straight away. An `EXPLAIN ANALYZE …` you type in the editor still runs as written.
+- `Copy` and `Export` in the result pane header are now buttons — **Copy ▾** (a menu) · **Export…**. The `Settings` link in the header is gone (open Settings from the menu or `⌘,`).
+
+### Fixed
+
+- In a mongosh tab, after `use` moved to another database, picking a database in the toolbar still sent commands to the `use` database — the toolbar database box and the shell now always point to the same database (whichever you chose last). A database that doesn't exist yet shows dimmed in the box.
+- In a DocumentDB (mongosh) tab, running several statements written on one line with `⌘Enter` (`Ctrl+Enter` on Windows) ran only the last one — statements on the same line now run together.
+- After changing the language, some parts such as the result pane header buttons, editor tab labels and the session tab stayed in the old language — they now change right away, without restarting.
+- In a mongosh tab, running the whole script (`⇧⌘Enter`) kept only the last statement's `print` · `printjson` output — all output now stays in the Messages tab, in statement order.
+- Refreshing the session list could leave the selection on a different session in the same position — the chosen session is now followed by its session ID.
+
+### Known issues
+
+- **Windows**: built and unit-tested only; running the app on Windows 10 and 11 isn't verified yet.
+- MySQL and PostgreSQL connections from Argus connect without TLS — databases that require encryption refuse them. MySQL, PostgreSQL and Oracle aren't yet tested against a real server over TLS.
+- macOS: the app isn't notarized by Apple — you need **Open Anyway** once.
+- In execution-plan analysis, DocumentDB isn't linked to result documents (editor lines only), and for Oracle a `DBMS_XPLAN.DISPLAY` result you ran yourself can't find editor lines.
+- In the English UI, the execution-plan and deadlock analysis and the mongosh conversion screens are still in Korean — to be fixed in v1.2.0.
+- Notices already on screen when you change the language stay in the previous language — to be fixed in v1.2.0.
+- Oracle read-only works by the app not sending write statements, so writes inside functions and procedures aren't blocked.
+- PostgreSQL and Oracle deadlock records aren't fetched from the server — paste the server log to view them. DocumentDB doesn't support `executionStats` for update and delete (server limit).
+- Direct connections to a MongoDB server aren't tested yet (Amazon DocumentDB 5.0 is what was tested).
+
+[Install](/en/getting-started/install) · [Compatibility](/en/compatibility) · [Docs](/en/guide) · [Releases](/en/releases) · [Questions and bug reports](https://github.com/sizzlei/argusQuery-app/issues)
+
+## v1.1.0 {#v1.1.0}
 
 <p class="aq-rel-meta">2026-12-24 · Argus integration mode</p>
 
