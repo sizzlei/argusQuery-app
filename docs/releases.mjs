@@ -45,9 +45,11 @@ const text = {
 /** One language's body of a notes file: title line parts and the rest. */
 function body(tag, lang) {
   const raw = readFileSync(join(src, `${tag}.md`), 'utf8').replace(/\r\n/g, '\n');
-  const parts = raw.split(/^---$/m);
-  if (parts.length !== 2) throw new Error(`${tag}.md: expected a Korean body, a --- line and an English body`);
-  const md = parts[lang === 'ko' ? 0 : 1].trim();
+  // The language break is the `---` line followed by the English title line;
+  // other `---` lines (a rule inside a body) stay where they are.
+  const brk = raw.search(/^---\n+###\s+ArgusQuery\s+v\d/m);
+  if (brk < 0) throw new Error(`${tag}.md: expected a Korean body, a --- line and an English body starting with "### ArgusQuery ${tag}"`);
+  const md = (lang === 'ko' ? raw.slice(0, brk) : raw.slice(brk).replace(/^---\n+/, '')).trim();
   const lines = md.split('\n');
   // "### ArgusQuery v1.0.0 — 첫 릴리스 (2026-12-21)"
   const m = lines[0].match(/^###\s+ArgusQuery\s+(v\d+\.\d+\.\d+)\s+—\s+(.+?)\s+\((\d{4}-\d{2}-\d{2})\)\s*$/);

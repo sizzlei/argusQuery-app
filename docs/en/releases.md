@@ -9,7 +9,92 @@ outline: [2, 2]
 
 What changed in each release, with its downloads. The newest is at the top. The same notes are on GitHub Releases.
 
-## v1.0.0 <Badge type="tip" text="Latest" /> {#v1.0.0}
+## v1.1.0 <Badge type="tip" text="Latest" /> {#v1.1.0}
+
+<p class="aq-rel-meta">2026-12-24 · Argus integration mode</p>
+
+<ReleaseDownloads tag="v1.1.0" />
+
+This release adds **Argus integration mode**: sign in to Argus and use the connection list and credentials it provides. Local mode, which doesn't use Argus, works as before. Execution plans, session views, connecting and progress indicators were also reworked.
+
+### Updating
+
+- Download the new release from [Releases](https://github.com/sizzlei/argusQuery-app/releases) and replace the app. Asset names and how to check them are the same as in v1.0.0 ([Install](/en/getting-started/install)).
+- Your connections, settings, history and saved passwords stay.
+- On first launch, the start screen asks you to choose **Argus integration mode** or **Local mode**. To keep working as before, choose Local mode. Turn on `Start in this mode next time` and it won't ask again.
+
+### New
+
+**Argus integration mode**
+- On the start screen, enter the Argus server address once, then sign in to Argus in your browser. Your account needs permission to use ArgusQuery in Argus.
+- The ARGUS section of the tree lists the databases Argus gives you, grouped by the server's environment labels. It syncs every minute, when you come back to the window and when you refresh; if the server doesn't answer, the last list stays.
+- Environment labels and production handling follow the Argus settings. In Settings › Environment labels, Argus environment mapping sets which label each server environment shows as.
+- Your own folders — sort databases into folders inside each environment group (drag and drop · subfolders). Databases in folders stay put when the server list changes; one that's gone from the server stays dimmed as `Not in Argus`.
+- Choose the account and writer or reader when you connect (remembered per database). Once connected, switch writer ↔ reader or use `Switch account…` from the connection box — a new session opens before the old one closes.
+- Passwords are fetched from Argus each time you connect, used only to connect, and never kept on screen, in files or in history.
+- `Settings on this computer…` — a default database (default schema for Oracle, first database for DocumentDB), open read-only and connection timeout, on this computer only. Argus values stay as they are and syncing doesn't remove your settings. `Restore settings` goes back to the Argus values.
+- Argus connections use the same object tree, details and diagnostics as your own connections.
+- The status bar shows the mode and an Argus status dot (connected · sync failed · signed out). Signing out keeps you in the app, with your tabs, edits and own connections.
+
+**DocumentDB over TLS**
+- Verified against a real DocumentDB 5.0 server over TLS — certificate and server name checked with the RDS CA built into the app.
+- DocumentDB connections from Argus always use TLS (with certificate checks) in environments treated as production, and it can't be turned off. Elsewhere they follow the Argus value, and `Use TLS` in Settings on this computer changes it.
+- If a database accepts only TLS and you connected without it, the failure card offers `Connect with TLS` — it reconnects over TLS and this computer remembers. If the certificate is rejected, the app doesn't connect.
+- When a manual DocumentDB connection times out, the app says why — host unreachable · name not found · refused · certificate error · the server answers only over TLS (turn on TLS in Edit connection).
+
+**Connections**
+- A failed connection shows one card in the Messages tab — a one-line cause and the database or driver message as-is, with `Copy details` and `Open connection log` (manual and Argus connections).
+- `Cancel` while connecting — drops that attempt and leaves nothing behind (back to how it was).
+- `Disconnect` — right-click a connected row, or the toolbar disconnect button. Sidebar filter `Connected` / `All`.
+- PostgreSQL — move a tab to another database from the toolbar database box or `Move this tab to this database` in the tree (a new session on that database; asks first if there are uncommitted statements).
+- Double-clicking a connection in the tree opens it in a new tab. If the current tab is empty and not connected, that tab is used.
+
+**Progress indicators**
+- What you press shows it's working right away (connecting · syncing · expanding the tree · object details · refreshing diagnostics · unlocking and more). After one second it says what it's waiting for and the seconds elapsed, with `Cancel` where the work can be stopped.
+
+**Execution plans**
+- The `⌥⌘E` plan comes out in the result pane as a `Plan N` tab, exactly as the database returns it. The diagnostics drawer's Execution plan tab shows the analysis.
+- Pick an operation in the analysis to select its row in the result pane and its table and condition lines in the editor (and the other way round). If it can't be found, the status line says so.
+- An `EXPLAIN …` you type and run in the editor also comes out as `Plan N`; `Show analysis` opens the same analysis.
+- For a MySQL `EXPLAIN` in table format, the analysis runs it once more as `FORMAT=TREE` in the same session.
+- Oracle execution plans after running (`EXPLAIN ANALYZE`) — runs the statement and shows actual rows and time from `DBMS_XPLAN.DISPLAY_CURSOR` (`ALLSTATS LAST`). Write statements are rolled back after running.
+- `Execution plan` in session details opens the actual plan of the statement that session is running in a new SQL tab (Oracle · MySQL).
+- Settings › Execution plan › `Use EXPLAIN ANALYZE on production connections too` (off by default). When on, even read statements ask before running on production connections.
+
+**Session tab**
+- `Open session tab` (`⇧⌘J` on macOS · `Ctrl+Shift+J` on Windows), `Open as tab ↗` in the drawer's Sessions, or `View sessions` on a connection's right-click menu — one session tab per connection in the editor area. Choose the connection in its header; the table, lock-wait chains, `Query Cancel` and `Session Kill` work as in the drawer. Auto refresh every 2 · 5 · 10 · 30 seconds.
+
+**mongosh**
+- All mongosh shell methods plus general JavaScript (variables · loops · functions · `print`) — `createCollection` · `drop` · `toArray()` · `forEach` · `findOneAndUpdate` · `bulkWrite` · sessions · transactions and more. Each tab has its own shell, and variables stay for the next run (cleared by Cancel, changing the connection or closing the tab).
+- Results — a cursor nobody read goes to the result pane (Fetch next N rows · export), `print()` goes straight to the Messages tab, `explain()` becomes `Plan N`. Read-only connections check each command sent to the server and refuse only writes (reads before it stay done).
+- Blocked — files on this computer (`load` and so on) · new connections and sign-in (`Mongo()` · `db.auth`) · change streams (`watch`). A transaction left unfinished when a run ends is rolled back. More: [Running DocumentDB](/en/running/documentdb)
+
+### Changes
+
+- On connections treated as production, `EXPLAIN ANALYZE` is now off by default (in v1.0.0 it was on for MySQL, PostgreSQL and DocumentDB). Turn it on in Settings › Execution plan.
+- Running a write statement with `EXPLAIN ANALYZE` now asks first (all four engines).
+- The raw plan appears in the result pane instead of the drawer — the drawer's Raw / Analysis switch is gone.
+- Double-clicking in the tree opens a new tab instead of changing the current tab's connection. Change a tab's connection from the toolbar connection box.
+- In DocumentDB (mongosh) tabs, `⌘Enter` (`Ctrl+Enter` on Windows) now runs only the statement at the cursor; run the whole tab with `⇧⌘Enter` (`Ctrl+Shift+Enter`). In v1.0.0, `⌘Enter` ran the whole tab.
+
+### Fixed
+
+- With a screen reader, the toolbar connection box's name didn't include the environment label.
+
+### Known issues
+
+- **Windows**: built and unit-tested only; running the app on Windows 10 and 11 isn't verified yet.
+- MySQL and PostgreSQL connections from Argus connect without TLS — databases that require encryption refuse them. MySQL, PostgreSQL and Oracle aren't yet tested against a real server over TLS.
+- macOS: the app isn't notarized by Apple — you need **Open Anyway** once.
+- In execution-plan analysis, DocumentDB isn't linked to result documents (editor lines only), and for Oracle a `DBMS_XPLAN.DISPLAY` result you ran yourself can't find editor lines.
+- In the English UI, some text such as execution-plan and deadlock analysis is still in Korean.
+- Oracle read-only works by the app not sending write statements, so writes inside functions and procedures aren't blocked.
+- PostgreSQL and Oracle deadlock records aren't fetched from the server — paste the server log to view them. DocumentDB doesn't support `executionStats` for update and delete (server limit).
+- Aurora MySQL, Aurora PostgreSQL and direct connections to a MongoDB server aren't tested yet.
+
+[Install](/en/getting-started/install) · [Compatibility](/en/compatibility) · [Docs](/en/guide) · [Releases](/en/releases) · [Questions and bug reports](https://github.com/sizzlei/argusQuery-app/issues)
+
+## v1.0.0 {#v1.0.0}
 
 <p class="aq-rel-meta">2026-12-21 · first release</p>
 
