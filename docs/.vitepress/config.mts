@@ -37,10 +37,11 @@ const slugify = (str: string): string =>
 
 type Lang = 'ko' | 'en';
 const groups: Record<Lang, Record<string, string>> = {
-  ko: { 'getting-started': '시작하기', connections: '연결', running: '실행', results: '결과', concepts: '이해하기' },
-  en: { 'getting-started': 'Getting started', connections: 'Connections', running: 'Running statements', results: 'Results', concepts: 'Concepts' },
+  ko: { 'getting-started': '시작하기', connections: '연결', running: '실행', results: '결과', diagnostics: '진단', concepts: '이해하기' },
+  en: { 'getting-started': 'Getting started', connections: 'Connections', running: 'Running statements', results: 'Results', diagnostics: 'Diagnostics', concepts: 'Concepts' },
 };
-const order = ['getting-started', 'connections', 'running', 'results', 'concepts'];
+// diagnostics/: the diagnostics pages (plan · sessions · deadlocks, v1.1.0) — the group shows once the folder exists.
+const order = ['getting-started', 'connections', 'running', 'results', 'diagnostics', 'concepts'];
 
 function title(file: string): string {
   const m = /^---\r?\n[\s\S]*?^title:\s*(.+)$/m.exec(readFileSync(file, 'utf8'));
