@@ -26,7 +26,7 @@ db.products.find({ category: "fruit" }).sort({ price: -1 }).limit(20)
 | **스크립트 전체**(`⇧⌘Enter` · `Ctrl+Shift+Enter`) · 문장 여럿을 선택해 실행 | 선택이 없으면 **탭 전체**를 문장마다 나눠 **위에서부터 차례로** — 문장마다 결과 표시, 오류가 나면 그 문장에서 멈춤([여러 문장 실행](./statements.md#여러-문장-실행)) |
 
 - v1.0.0에서는 `⌘Enter`가 탭 전체를 실행했습니다. 이제 탭 전체는 `⇧⌘Enter`입니다.
-
+- 한 줄에 여러 문장을 쓰면(`use catalog; db.products.find()`) `⌘Enter`가 그 줄의 문장을 **함께** 실행합니다(1.1.1부터 — 1.1.0은 마지막 문장만 실행).
 - 줄 앞에 오는 `else` · `catch` · `finally`는 위 문장에 붙여 한 문장으로 봅니다.
 - `use <DB>`는 이 탭의 현재 DB를 바꿉니다(툴바 DB 상자에도 표시). `show dbs` · `show collections`도 됩니다.
 

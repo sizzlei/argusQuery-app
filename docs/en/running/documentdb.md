@@ -26,7 +26,7 @@ The app turns methods into DocumentDB commands and sends them on the tab's conne
 | **Whole script** (`⇧⌘Enter` · `Ctrl+Shift+Enter`) · running a selection of several statements | With no selection, **the whole tab**, split into statements and run **top to bottom** — each statement is marked, and an error stops at that statement ([Run several statements](./statements.md#run-several-statements)) |
 
 - In v1.0.0, `⌘Enter` ran the whole tab. Now the whole tab is `⇧⌘Enter`.
-
+- With several statements on one line (`use catalog; db.products.find()`), `⌘Enter` runs that line's statements **together** (from 1.1.1 — 1.1.0 ran only the last one).
 - An `else` · `catch` · `finally` at the start of a line belongs to the statement above.
 - `use <DB>` changes this tab's current database (also shown in the toolbar database box). `show dbs` · `show collections` work too.
 

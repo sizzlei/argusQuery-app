@@ -22,7 +22,7 @@ ArgusQuery is a desktop app (macOS · Windows) for connecting to MySQL, PostgreS
 | Oracle | Host · port · user · service name (or SID). No Oracle Client install needed |
 | DocumentDB | Cluster endpoint · port · user · default database (optional) · TLS |
 
-Aurora connects with the same fields but hasn't been tested yet — see [Compatibility](./compatibility.md).
+Aurora is verified on Aurora MySQL 3.10.4 and Aurora PostgreSQL 16.8.4 — see [Compatibility](./compatibility.md).
 
 ## Start here
 

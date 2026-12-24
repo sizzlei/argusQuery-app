@@ -22,7 +22,7 @@ ArgusQuery는 MySQL · PostgreSQL · Oracle · DocumentDB에 연결해 문장을
 | Oracle | 호스트 · 포트 · 계정 · 서비스명(또는 SID). Oracle Client를 따로 설치하지 않아도 됩니다 |
 | DocumentDB | 클러스터 엔드포인트 · 포트 · 계정 · 기본 DB(선택) · TLS |
 
-Aurora는 같은 칸으로 연결하지만 아직 시험하지 않았습니다 — [호환성](./compatibility.md).
+Aurora는 Aurora MySQL 3.10.4 · Aurora PostgreSQL 16.8.4에서 확인했습니다 — [호환성](./compatibility.md).
 
 ## 여기서 시작
 

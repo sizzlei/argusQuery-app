@@ -13,14 +13,16 @@ This page lists **only what has actually been tested**. Versions and environment
 
 | Engine | Versions tested | Where |
 | --- | --- | --- |
-| MySQL | 8.0 (8.0.42 · 8.0.46) | Real server · CI container (`mysql:8.0`) |
-| PostgreSQL | 16 (16.8 · 16.16) | Real server · CI container (`postgres:16`) |
+| MySQL | 8.0 (8.0.46) | CI container (`mysql:8.0`) |
+| Aurora MySQL | 3.10.4 (MySQL 8.0.42 compatible) | Real server — the writer endpoint for everything under "What's tested", the reader endpoint for connecting and read queries |
+| PostgreSQL | 16 (16.16) | CI container (`postgres:16`) |
+| Aurora PostgreSQL | 16.8.4 | Real server — writer and reader as for Aurora MySQL |
 | Oracle | 19c (Amazon RDS for Oracle 19.27 · self-installed 19.3), Oracle Database Free 23 (23.26) | Two real servers · CI container |
 | DocumentDB | Amazon DocumentDB 5.0 — including TLS (certificate checked with the RDS CA built into the app · a CA file) | Two real servers (TLS off · on). CI uses a MongoDB 5.0 container instead |
 
 - What's tested: running statements · fetching more rows · cancel · execution plans (including ANALYZE rollback · Oracle plans after running · typed EXPLAIN) · sessions · lock waits · export · object tree · switching the commit mode · read-only (MySQL and PostgreSQL — Oracle by unit tests) · the DocumentDB mongosh shell.
-- Numbers in parentheses are the versions the servers reported.
-- **Not verified**: versions not listed above (MySQL 5.7 · 8.4, PostgreSQL other than 16, Oracle 12c · 21c, DocumentDB 4.0), Aurora MySQL and Aurora PostgreSQL, a MongoDB server (connected to directly instead of DocumentDB), and **MySQL, PostgreSQL and Oracle servers over TLS** (only DocumentDB was checked over TLS).
+- Numbers in parentheses are the versions the servers reported. Aurora versions are the values of `SELECT @@aurora_version` · `SELECT aurora_version()`.
+- **Not verified**: versions not listed above (MySQL 5.7 · 8.4, PostgreSQL other than 16, Oracle 12c · 21c, DocumentDB 4.0), Aurora versions not listed above, a MongoDB server (connected to directly instead of DocumentDB), and **MySQL, PostgreSQL and Oracle servers over TLS** (only DocumentDB was checked over TLS).
 
 ## Operating systems
 

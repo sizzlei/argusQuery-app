@@ -13,14 +13,16 @@ version: 1.1.0
 
 | 엔진 | 확인한 버전 | 어디서 |
 | --- | --- | --- |
-| MySQL | 8.0(8.0.42 · 8.0.46) | 실제 서버 · CI 컨테이너(`mysql:8.0`) |
-| PostgreSQL | 16(16.8 · 16.16) | 실제 서버 · CI 컨테이너(`postgres:16`) |
+| MySQL | 8.0(8.0.46) | CI 컨테이너(`mysql:8.0`) |
+| Aurora MySQL | 3.10.4(MySQL 8.0.42 호환) | 실제 서버 — writer 엔드포인트는 아래 "시험한 것" 전체, reader 엔드포인트는 연결 · 읽기 조회 |
+| PostgreSQL | 16(16.16) | CI 컨테이너(`postgres:16`) |
+| Aurora PostgreSQL | 16.8.4 | 실제 서버 — writer · reader는 Aurora MySQL과 같은 범위 |
 | Oracle | 19c(Amazon RDS for Oracle 19.27 · 직접 설치 19.3), Oracle Database Free 23(23.26) | 실제 서버 둘 · CI 컨테이너 |
 | DocumentDB | Amazon DocumentDB 5.0 — TLS 연결 포함(앱에 든 RDS CA로 인증서 확인 · CA 파일 지정) | 실제 서버 둘(TLS 꺼짐 · 켜짐). CI는 MongoDB 5.0 컨테이너로 대신 시험 |
 
 - 시험한 것: 문장 실행 · 더 가져오기 · 취소 · 실행계획(ANALYZE 롤백 포함 · Oracle 실행 후 계획 · 직접 친 EXPLAIN) · 세션 · 락 대기 · 내보내기 · 객체 트리 · 커밋 방식 전환 · 읽기 전용(MySQL · PostgreSQL — Oracle은 단위 시험) · DocumentDB mongosh 셸.
-- 시험 결과는 버전 응답 그대로입니다(괄호 안 숫자).
-- **확인 안 됨**: 위에 없는 버전(MySQL 5.7 · 8.4, PostgreSQL 16 밖, Oracle 12c · 21c, DocumentDB 4.0), Aurora MySQL · Aurora PostgreSQL, MongoDB 서버(DocumentDB 대신 직접 연결), **TLS로 연결한 MySQL · PostgreSQL · Oracle 실제 서버**(DocumentDB만 TLS로 확인).
+- 시험 결과는 버전 응답 그대로입니다(괄호 안 숫자). Aurora 판은 `SELECT @@aurora_version` · `SELECT aurora_version()` 값입니다.
+- **확인 안 됨**: 위에 없는 버전(MySQL 5.7 · 8.4, PostgreSQL 16 밖, Oracle 12c · 21c, DocumentDB 4.0), 위에 없는 Aurora 판, MongoDB 서버(DocumentDB 대신 직접 연결), **TLS로 연결한 MySQL · PostgreSQL · Oracle 실제 서버**(DocumentDB만 TLS로 확인).
 
 ## 운영체제
 
