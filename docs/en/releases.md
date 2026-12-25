@@ -131,6 +131,10 @@ This release adds **Argus integration mode**: sign in to Argus and use the conne
 
 - With a screen reader, the toolbar connection box's name didn't include the environment label.
 
+### Tested databases
+
+- Verified on Aurora MySQL 3.10.4 (MySQL 8.0.42 compatible) and Aurora PostgreSQL 16.8.4 — the writer endpoint for this release's features, the reader for connecting and read queries. More: [Compatibility](/en/compatibility)
+
 ### Known issues
 
 - **Windows**: built and unit-tested only; running the app on Windows 10 and 11 isn't verified yet.
@@ -140,7 +144,7 @@ This release adds **Argus integration mode**: sign in to Argus and use the conne
 - In the English UI, some text such as execution-plan and deadlock analysis is still in Korean.
 - Oracle read-only works by the app not sending write statements, so writes inside functions and procedures aren't blocked.
 - PostgreSQL and Oracle deadlock records aren't fetched from the server — paste the server log to view them. DocumentDB doesn't support `executionStats` for update and delete (server limit).
-- Aurora MySQL, Aurora PostgreSQL and direct connections to a MongoDB server aren't tested yet.
+- Direct connections to a MongoDB server aren't tested yet (Amazon DocumentDB 5.0 is what was tested).
 
 [Install](/en/getting-started/install) · [Compatibility](/en/compatibility) · [Docs](/en/guide) · [Releases](/en/releases) · [Questions and bug reports](https://github.com/sizzlei/argusQuery-app/issues)
 

@@ -131,6 +131,10 @@ Argus에 로그인해 접속 목록과 자격 증명을 받아 쓰는 **Argus �
 
 - 화면 낭독기에서 툴바 연결 상자의 이름에 환경 라벨이 빠져 있던 것.
 
+### 시험한 DB
+
+- Aurora MySQL 3.10.4(MySQL 8.0.42 호환) · Aurora PostgreSQL 16.8.4에서 확인했습니다 — writer 엔드포인트는 이 판의 기능 전체, reader는 연결 · 읽기 조회. 자세히: [호환성](/ko/compatibility)
+
 ### 알려진 점
 
 - **Windows**: 빌드와 단위 시험만 했고, Windows 10 · 11에서 앱 실행은 아직 확인하지 않았습니다.
@@ -140,7 +144,7 @@ Argus에 로그인해 접속 목록과 자격 증명을 받아 쓰는 **Argus �
 - 영어 화면에서 실행계획 · 데드락 분석 문구 등 일부는 아직 한국어입니다.
 - Oracle 읽기 전용은 앱이 쓰기 문장을 보내지 않는 방식이라 함수 · 프로시저 안의 쓰기는 막지 못합니다.
 - PostgreSQL · Oracle 데드락 기록은 서버에서 가져오지 않습니다 — 서버 로그를 붙여 넣어 봅니다. DocumentDB는 update · delete의 `executionStats`를 지원하지 않습니다(서버 제한).
-- Aurora MySQL · Aurora PostgreSQL · MongoDB 서버 직접 연결은 아직 시험하지 않았습니다.
+- MongoDB 서버 직접 연결은 아직 시험하지 않았습니다(시험한 것은 Amazon DocumentDB 5.0).
 
 [설치](/ko/getting-started/install) · [호환성](/ko/compatibility) · [설명서](/ko/guide) · [릴리스](/ko/releases) · [문의 · 버그 제보](https://github.com/sizzlei/argusQuery-app/issues)
 
