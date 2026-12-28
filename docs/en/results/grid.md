@@ -1,11 +1,11 @@
 ---
 title: Read results
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Read results
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 ## Exactly what the database returned
 
@@ -18,6 +18,10 @@ The result table shows values **unchanged**.
 - **NULL** is shown as a dimmed italic `NULL`, so it's distinct from an empty string.
 
 In DocumentDB results, each document is one row.
+
+## Text size and row height
+
+Choose the result pane's density with **Settings › Results › Text size** · **Row height** (Compact · Normal · Roomy). What you choose shows right away in the **Preview** inside Settings, and applies to the result table, row numbers, headers, cell detail, messages and the JSON view. Column widths follow the text size.
 
 ## Large results
 

@@ -1,25 +1,28 @@
 ---
 title: Sessions
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Sessions
 
-> Applies to: 1.1.0 and later · Engine: all
+> Applies to: 1.2.0 and later · Engine: all
 
 See the sessions and lock-wait chains of the server you're connected to, and cancel a session's statement or stop the session. Two places show them — the **Sessions** tab of the **diagnostics drawer**, and a **session tab** opened in the editor area. Their contents are the same.
 
 ## Sessions in the drawer
 
-Top bar **Diagnostics** › **Sessions**. It shows the sessions on the server of the current tab's connection.
+The **SESSION** button in the top bar (press again to close). It shows the sessions on the server of the current tab's connection.
 
 | Part | What it does |
 | --- | --- |
 | Filter | **All** · **Active** · **Long running** · **Idle in transaction**, **Hide Sleep without a transaction** (MySQL) |
 | **Lock wait chain** | Blocking session → waiting session. Session rows get **Blocking** · **Waiting for lock** badges |
 | Refresh | **Refresh** · **Auto refresh** (off · 5 · 15 s) |
-| Session details | Pick a row for every column and the current statement below, with **Execution plan** · **Query Cancel** · **Session Kill** |
+| Sort | Click a column header for ascending ▲ · descending ▼ · original order (time columns start descending). Numbers sort as numbers, empty values always go last. Kept after a refresh |
+| **Find sessions** | Filters by text across visible and hidden columns and highlights the matches (`n / total`). Works together with the filters and sorting, and stays after a refresh. `⌘F` (`Ctrl+F` on Windows) in the table; Esc clears it |
+| Session details | Pick a row for every column and the current statement, with **Execution plan** · **Query Cancel** · **Session Kill** — see "Pinned session details" below |
 
+- Move between rows with ↑↓; after a refresh the chosen session (by ID) stays chosen.
 - In a narrow drawer only the key columns show — "N hidden columns — widen the drawer to see them; their values are in the details below".
 - This app's own sessions show a **Mine** badge — `Mine · tab name` · `Mine · Explorer` · `Mine · File run …`. On a tab session, **Go to tab** ([Commits and transactions](../running/transactions.md)).
 - When your statement waits for a lock: "Waiting for a lock — see Diagnostics › Sessions / lock waits".
@@ -38,6 +41,14 @@ Opens sessions as a tab in the editor area — for keeping them up wider and lon
 - Choose the **Connection to watch** in the tab header (choosing connects). If it isn't connected: "{connection} — not connected." · **Connect**.
 - Auto refresh off · 2 · 5 · 10 · 30 s, with **Pause** · **Resume**. It pauses while the tab isn't visible.
 - Change the shortcut in **Settings › Keyboard shortcuts**.
+
+## Pinned session details
+
+Session details are pinned apart from the table — a **panel to the right** when there's room (the session tab and so on), **below the table** when narrow (the drawer). Each scrolls on its own.
+
+- Drag the divider to resize (remembered), and **Collapse detail** · **Expand detail**.
+- Before you pick a row, it asks you to pick a session in the table.
+- If the chosen session is hidden by a filter: "Hidden by the current filter." If it leaves the list, its last values stay as `Ended · {time}` and the action buttons turn off.
 
 ## Query Cancel · Session Kill
 

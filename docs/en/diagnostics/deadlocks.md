@@ -1,13 +1,13 @@
 ---
 title: Deadlocks
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Deadlocks
 
-> Applies to: 1.1.0 and later · Engine: MySQL · PostgreSQL · Oracle
+> Applies to: 1.2.0 and later · Engine: MySQL · PostgreSQL · Oracle
 
-The **Deadlocks** tab of the diagnostics drawer reads a deadlock record and shows, for each transaction, the locks it held and waited for, its statement, and the **rolled back** transaction. The record's **raw** text is there as-is too.
+The **Deadlocks** tab of the diagnostics drawer, opened with the **DEADLOCK** button in the top bar, reads a deadlock record and shows, for each transaction, the locks it held and waited for, its statement, and the **rolled back** transaction. The record's **raw** text is there as-is too.
 
 ## MySQL — fetched from the server
 

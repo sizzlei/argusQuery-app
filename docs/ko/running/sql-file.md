@@ -1,11 +1,11 @@
 ---
 title: SQL 파일 실행
-version: 1.1.0
+version: 1.2.0
 ---
 
 # SQL 파일 실행
 
-> 대상 버전: 1.1.0 이상 · 엔진: 모두(DocumentDB는 mongosh 스크립트)
+> 대상 버전: 1.2.0 이상 · 엔진: 모두(DocumentDB는 mongosh 스크립트)
 
 큰 `.sql` 파일을 편집기에 열지 않고 고른 연결에 바로 실행합니다. 파일을 **흘려 읽으며** 한 문장씩 실행하므로, 파일이 커도 전체를 메모리에 올리지 않습니다.
 
@@ -69,9 +69,9 @@ version: 1.1.0
 
 ## DocumentDB
 
-DocumentDB 연결에는 스크립트 파일을 실행합니다.
+DocumentDB 연결에는 스크립트 파일을 실행합니다. 변수 · 반복 · 함수가 든 mongosh 스크립트는 **[JS 파일 실행](./js-file.md)**을 쓰세요.
 
-- 파일 실행은 **mongosh 셸을 거치지 않고** 문장마다 앱이 명령으로 바꿔 보냅니다. 되는 것: 명령 문서(JSON) · `use` · `show` · `find` · `findOne` · `aggregate` · `countDocuments` · `distinct` · `insertOne/Many` · `updateOne/Many` · `deleteOne/Many` · `createIndex` · `dropIndex` · `db.runCommand(…)` · `db.adminCommand(…)`. 변수 · 반복 · 함수와 그 밖 메서드는 지원하지 않는 셸 명령 오류가 납니다 — 편집기의 [DocumentDB 실행](./documentdb.md)에서 쓰세요.
+- 파일 실행은 **mongosh 셸을 거치지 않고** 문장마다 앱이 명령으로 바꿔 보냅니다. 되는 것: 명령 문서(JSON) · `use` · `show` · `find` · `findOne` · `aggregate` · `countDocuments` · `distinct` · `insertOne/Many` · `updateOne/Many` · `deleteOne/Many` · `createIndex` · `dropIndex` · `db.runCommand(…)` · `db.adminCommand(…)`. 변수 · 반복 · 함수와 그 밖 메서드는 지원하지 않는 셸 명령 오류가 납니다 — [JS 파일 실행](./js-file.md)이나 편집기의 [DocumentDB 실행](./documentdb.md)에서 쓰세요.
 - 문장 나누기는 편집기 스크립트 실행과 같습니다.
 - 파일을 한 번에 읽어 나누므로 **64 MB까지** 실행합니다.
 - 커밋 칸은 없습니다(연결 설정대로). 파일 안의 `use`가 DB를 옮깁니다.

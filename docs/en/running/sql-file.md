@@ -1,11 +1,11 @@
 ---
 title: Run SQL file
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Run SQL file
 
-> Applies to: 1.1.0 and later · Engines: all (DocumentDB runs mongosh scripts)
+> Applies to: 1.2.0 and later · Engines: all (DocumentDB runs mongosh scripts)
 
 Run a large `.sql` file on a connection without opening it in the editor. The file is **streamed** one statement at a time, so even a big file isn't loaded into memory as a whole.
 
@@ -69,7 +69,7 @@ A **summary result tab** opens in the result pane of the tab you started from. T
 
 ## DocumentDB
 
-On a DocumentDB connection, a script file runs.
+On a DocumentDB connection, a script file runs. For mongosh scripts with variables, loops and functions, use **[Run JS file](./js-file.md)**.
 
 - A file run **doesn't go through the mongosh shell**: the app turns each statement into a command. What works: command documents (JSON) · `use` · `show` · `find` · `findOne` · `aggregate` · `countDocuments` · `distinct` · `insertOne/Many` · `updateOne/Many` · `deleteOne/Many` · `createIndex` · `dropIndex` · `db.runCommand(…)` · `db.adminCommand(…)`. Variables, loops, functions and other methods stop with an unsupported shell command error — use them in the editor ([Running DocumentDB](./documentdb.md)).
 - Splitting is the same as the editor's script run.

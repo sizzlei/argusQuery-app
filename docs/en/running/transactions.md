@@ -1,11 +1,11 @@
 ---
 title: Commits and transactions
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Commits and transactions
 
-> Applies to: 1.1.0 and later · Engines: MySQL · PostgreSQL · Oracle (not in DocumentDB tabs)
+> Applies to: 1.2.0 and later · Engines: MySQL · PostgreSQL · Oracle (not in DocumentDB tabs)
 
 ## Tabs and sessions
 
@@ -52,6 +52,16 @@ When you run a write with manual commit, a red **Uncommitted N** appears in that
 - Below the list: **Copy statements** (all) · **Rollback** · **Commit**. The toolbar has **Rollback** and **Commit** buttons too (only inside the list in a narrow window).
 - In PostgreSQL, a failed statement inside a transaction makes it impossible to commit — **Commit** turns off and shows **Needs rollback**.
 - A commit or rollback in another tab doesn't affect this tab's statements.
+
+## Idle transaction alert and auto rollback
+
+When an uncommitted transaction sits **with no statements for 5 minutes** (configurable), the app says so — `· idle Nm` beside Uncommitted in the toolbar, a clock and `N` minutes on the tab, `Idle transactions N` in the status bar (click for the list · **Go to tab**), and a notice "{tab} — transaction idle for N minutes" (**Rollback** · **Commit** · **Leave it** — leaving it reminds you again N minutes later).
+
+- Its locks stay until you commit or roll back. Running a statement clears the alert.
+- **Auto rollback**: turn it on in **Settings › General › Transactions** (off by default, 30 minutes — 2 to 480). A confirmation appears when you turn it on, and it applies to production-labeled connections too. One minute before: "{tab} — auto rollback in 1 minute"; afterwards "{tab} — rolled back after M idle minutes" with **Copy statements**. The auto rollback time must be longer than the alert.
+- Turn the alert off or change its time (1 to 120 minutes) in the same place.
+- It keeps counting while the app is locked — the lock screen shows `N uncommitted transactions · longest M min`, and an auto rollback while locked stays in the notices when you unlock.
+- Transactions in DocumentDB tabs aren't counted.
 
 ## Transaction statements typed in the editor
 

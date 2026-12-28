@@ -1,11 +1,11 @@
 ---
 title: Environment labels
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Environment labels
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 An environment label shows, by name and color, which environment a connection is. It appears on the tab's top line, the toolbar, the connection list, and the status bar. **It doesn't block anything** ([Working with production databases](../concepts/production-databases.md)).
 

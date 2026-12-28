@@ -1,11 +1,11 @@
 ---
 title: Add a manual connection
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Add a manual connection
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 Manual connections work in **both Local mode and Argus integration mode** (**My connections** in the tree). A connection (name · engine · host · port · user · environment label · TLS) is **stored only on this computer** and isn't synced to a server. For databases Argus provides, see [Using Argus connections](../argus/argus-connections.md). Passwords are never written to the connection file ([Saved passwords](./passwords.md)).
 
@@ -56,6 +56,8 @@ Expand **TLS and advanced** to set TLS and the connect timeout.
   - For DocumentDB, **TLS on · Built-in RDS CA** uses the Amazon RDS certificate bundle included in the app. To use another certificate, choose **TLS on · CA file** and enter the path to a PEM file.
   - When connecting through a tunnel, put the real cluster endpoint in **TLS server name** so certificate verification passes.
 - **Connect timeout**: how long to wait for the connection (1–600 seconds, default 10). It doesn't limit how long a statement runs.
+
+**▸ Startup SQL** under TLS holds settings statements to run each time a session opens (`SET time_zone …` and so on; MySQL · PostgreSQL · Oracle) — [Startup SQL](./startup-sql.md).
 
 ## Test and save
 

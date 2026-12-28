@@ -1,11 +1,11 @@
 ---
 title: Working with production databases
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Working with production databases
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 ## The app doesn't block writes
 

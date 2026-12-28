@@ -9,7 +9,68 @@ outline: [2, 2]
 
 What changed in each release, with its downloads. The newest is at the top. The same notes are on GitHub Releases.
 
-## v1.1.1 <Badge type="tip" text="Latest" /> {#v1.1.1}
+## v1.2.0 <Badge type="tip" text="Latest" /> {#v1.2.0}
+
+<p class="aq-rel-meta">2026-12-28 · Command palette · startup SQL · idle transactions · JS file runs</p>
+
+<ReleaseDownloads tag="v1.2.0" />
+
+This release adds a command palette that finds and runs features by name, startup SQL that runs on every session, alerts for long-idle transactions, SQL generated from selected rows, and JS file runs for DocumentDB. The app menus, analysis screens and history now follow Korean or English too.
+
+### Updating
+
+- Download the new release from [Releases](https://github.com/sizzlei/argusQuery-app/releases) and replace the app, or get it in Settings › Updates. Asset names and how to check them are the same as before ([Install](/en/getting-started/install)).
+- Your connections, settings, history, saved passwords and Argus sign-in stay.
+
+### New
+
+**Find and report**
+- **Command palette** — `⌘K` on macOS · `Ctrl+K` on Windows (View › Command palette…). Find commands from the menus and shortcuts, connections (`Connection: name`) and settings fields (`Settings: section › field`) by their Korean or English name or an alias, and run them right away. Commands you can't use now are dimmed with the reason; recent ones come first.
+- **Report a problem** — Help › Report a problem…. Collects the app version, OS, UI language, connection counts per engine and recent errors. Passwords, tokens, SQL text, hosts, accounts and database names are masked; edit what's shown, then **Copy** or **Save to file…**. The app sends nothing anywhere.
+
+**Connections and sessions**
+- **Startup SQL** — per connection (Edit connection for manual connections · Settings on this computer for Argus connections), settings statements that run in order each time a session opens (tabs, tree, file runs). Only MySQL `SET` · `USE`, PostgreSQL `SET` · `SET ROLE` and Oracle `ALTER SESSION SET` are allowed; write statements aren't saved (20 statements · 4,000 characters). Settings that turn off data integrity, such as foreign key checks, aren't blocked but show a one-line warning under the field. If one fails, the session still opens and a warning card appears. Included in connection export and import.
+- **Idle transaction alert** — when an uncommitted transaction sits with no statements for 5 minutes (configurable), the toolbar, tab, status bar and a notice say so (roll back · commit · leave it). Turn on **Auto rollback** in Settings › General › Transactions (off by default, 30 minutes by default) to roll back after a warning one minute before; the rolled-back statements can be copied from the notice. It applies to production-labeled connections too (you confirm when turning it on). It keeps working while the app is locked, and the lock screen shows the count of uncommitted transactions.
+- **Disconnect all** — in the sidebar's `Connected` view, disconnects all open connections (your own and Argus) at once. Tabs with uncommitted changes ask first.
+
+**Results and files**
+- **Selected rows → SQL** — right-click in the result pane or `Copy ▾` › Copy as › **As SQL** — puts INSERT · UPDATE · DELETE statements in a new SQL tab or at the cursor (**not run**). WHERE uses the table's primary key (or a unique key); without a key, all columns plus a warning comment. DocumentDB gets `insertMany` · `updateOne` · `deleteOne` (by `_id`). Up to 1,000 rows.
+- **Run JS file** (DocumentDB) — File › Run JS file… · right-click a DocumentDB connection. Runs a `.js` file through the mongosh shell without opening it in the editor. Start database · stops at the failing line · a scan of write and blocked methods · a syntax check; with writes on a production connection, confirm, then **Run on production**. It keeps running if you close the window, and ends with a summary tab (commands sent · writes · documents changed · `print` output · error lines). Up to 20 MB. Write checks and read-only refusals work per command, as in the editor.
+
+**Settings and look**
+- **Storage location** — in Settings › Password store › **Storage location**, keep the connection list and password vault together in another folder (for backup or moving to another PC). An empty folder gets a copy; a folder brought from another PC lets you use or overwrite its connections (opened with that folder's master password). If the folder can't be read at startup, the app doesn't open with an empty list — it says why and asks. Cloud-synced folders get a warning.
+- **Master password strength** — a Weak · Fair · Strong bar under the new password field (computed in the app only; it doesn't block).
+- **Three diagnostics buttons** — **EXPLAIN** · **SESSION** · **DEADLOCK** in place of `Diagnostics` in the top bar. Each opens the drawer on that tab; press again to close. EXPLAIN is the same as `⌥⌘E`.
+
+### Changes
+
+- The app menus (File · View · Help, and on macOS Edit · Window · the app menu) follow the UI language — changing the language updates them without restarting. There's a new **Help** menu.
+- Execution-plan and deadlock analysis, mongosh completion help, notices already on screen when you change the language, and app text in query history (blocked methods · file-run lines) follow the UI language.
+- `⌘K` is the command palette — **Go to next editor group**, which used to be `⌘K`, stays in the View menu and the palette without a key (set one in Settings › Keyboard shortcuts).
+- The account mark (`Master`) is gone from editor tab labels — the account is in the status bar and the toolbar connection box.
+- Actions that were blue link text (Try again · Change server address · Forgot your master password? · Clear history… and others) are all buttons now.
+- The lock screen shows "N connections · N sessions" separately (it used to count sessions as connections).
+
+### Fixed
+
+- In English, `Connect with this account next time` in the account window dropped below its checkbox.
+- The refresh (↻) button on a sidebar connection row changed the row spacing as it appeared and disappeared.
+- With empty query history, screen readers read the list incorrectly.
+
+### Known issues
+
+- MySQL and PostgreSQL connections from Argus connect without TLS — databases that require encryption refuse them. MySQL, PostgreSQL and Oracle aren't yet tested against a real server over TLS.
+- macOS: the app isn't notarized by Apple — you need **Open Anyway** once.
+- Even in the English UI, some error messages made inside the app (for example, a failed update check) appear in Korean.
+- The idle transaction alert doesn't count transactions in DocumentDB sessions.
+- In execution-plan analysis, DocumentDB isn't linked to result documents (editor lines only), and for Oracle a `DBMS_XPLAN.DISPLAY` result you ran yourself can't find editor lines.
+- Oracle read-only works by the app not sending write statements, so writes inside functions and procedures aren't blocked.
+- PostgreSQL and Oracle deadlock records aren't fetched from the server — paste the server log to view them. DocumentDB doesn't support `executionStats` for update and delete (server limit).
+- Direct connections to a MongoDB server aren't tested yet (Amazon DocumentDB 5.0 is what was tested).
+
+[Install](/en/getting-started/install) · [Compatibility](/en/compatibility) · [Docs](/en/guide) · [Releases](/en/releases) · [Questions and bug reports](https://github.com/sizzlei/argusQuery-app/issues)
+
+## v1.1.1 {#v1.1.1}
 
 <p class="aq-rel-meta">2026-12-24 · Result pane view · session table</p>
 

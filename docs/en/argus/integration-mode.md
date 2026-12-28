@@ -1,11 +1,11 @@
 ---
 title: Argus integration mode
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Argus integration mode
 
-> Applies to: 1.1.0 and later · Engine: all
+> Applies to: 1.2.0 and later · Engine: all
 
 In **Argus integration mode** you sign in to Argus and use the connection list and passwords it provides. The databases Argus gives you appear in the tree without adding connections yourself, and follow changes made in Argus. **Local mode**, which doesn't use Argus, is still there, and both modes can use [manual connections](../connections/manual-connection.md) too.
 

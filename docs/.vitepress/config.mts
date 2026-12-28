@@ -44,6 +44,7 @@ const groups: Record<Lang, Record<string, string>> = {
 const order = ['getting-started', 'connections', 'argus', 'running', 'results', 'diagnostics', 'concepts'];
 // Pages that read in a set order within their group (the rest follow by name).
 const lead: Record<string, string[]> = {
+  'getting-started': ['install.md', 'first-query.md', 'command-palette.md'],
   argus: ['integration-mode.md', 'argus-connections.md'],
   diagnostics: ['execution-plans.md', 'sessions.md', 'deadlocks.md'],
 };

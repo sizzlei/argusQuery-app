@@ -1,13 +1,20 @@
 ---
 title: Troubleshooting
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Troubleshooting
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 Error messages are shown exactly as the database or driver returned them. These are the common cases.
+
+## Report a problem
+
+If it isn't solved, **Help › Report a problem…** (or `Report a problem` in the [command palette](./getting-started/command-palette.md)) gathers what to send. App version · OS · UI language · connection counts per engine (no names) · recent errors go into one field, and **passwords · tokens · SQL text · hosts · accounts · database names are masked** like `[host]` · `[account]` · `[SQL statement · N chars]`. You can check it once more and edit the field before pasting.
+
+- Turn off **Recent errors (N) · Include** to leave errors out, and write what you were doing in **Note**.
+- **Copy** or **Save to file…** — the app doesn't send it anywhere. Paste it in your team channel or an [issue](https://github.com/sizzlei/argusQuery-app/issues).
 
 ## Connecting
 

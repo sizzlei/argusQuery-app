@@ -1,17 +1,19 @@
 ---
 title: Master password and app lock
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Master password and app lock
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 ArgusQuery asks for your **master password once when it starts** and **locks itself** when you're away. Running queries and open connections continue while it's locked.
 
 ## First start — set a master password
 
 The first time you start the app, you see **Set a master password** (at least 8 characters, entered twice).
+
+- A strength bar under the field shows **Weak** · **Fair** · **Strong** with one reason (for example that it's a commonly used password, or "Make it longer (12+ characters) or mix kinds of characters to make it stronger."). It's computed in the app only, and Weak doesn't block you. The same applies when you change the master password.
 
 - ArgusQuery asks for this password every time it starts, and uses it to encrypt the passwords of connections with **Save password** on.
 - **If you forget it, saved passwords can't be recovered.** Your connections stay, so you only need to enter the passwords again (see "If you forget it" below).
@@ -35,7 +37,7 @@ The first screen is **Open ArgusQuery**. Enter your master password and click **
 
 A notification appears 1 minute before locking (press any key or move the mouse to keep working — you can turn it off in **Settings › General**).
 
-When locked, the whole window is covered by the lock screen (**ArgusQuery is locked**). No queries or data show in the editor, results, connection list, or window title — only when and why it locked, and **{n} queries running · {n} connections open · {n} exports**. **Unlock** with your master password.
+When locked, the whole window is covered by the lock screen (**ArgusQuery is locked**). No queries or data show in the editor, results, connection list, or window title — only when and why it locked, and **{n} queries running · {n} connections (· {n} sessions when there are more sessions) · {n} exports** and uncommitted transactions (`{n} uncommitted transactions · longest {m} min`). **Unlock** with your master password.
 
 ## While locked
 
@@ -50,6 +52,10 @@ When locked, the whole window is covered by the lock screen (**ArgusQuery is loc
 | **Save password** on | Encrypted with your master password and kept only on this computer. While the app is unlocked, it's used without asking |
 
 Connections with the `prod` label have **Save password** off by default.
+
+## Storage location
+
+The connection list and this password vault can be kept together in another folder — **Settings › Password store › Storage location** ([Storage location](./storage-location.md)).
 
 ## Change it, or if you forget it
 

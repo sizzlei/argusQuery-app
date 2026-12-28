@@ -1,11 +1,11 @@
 ---
 title: Execution plans
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Execution plans
 
-> Applies to: 1.1.0 and later · Engine: all
+> Applies to: 1.2.0 and later · Engine: all
 
 The **raw plan** comes out in the result pane exactly as the database returns it, and the **Execution plan** tab of the **diagnostics drawer** on the right shows its **analysis**.
 
@@ -13,12 +13,12 @@ The **raw plan** comes out in the result pane exactly as the database returns it
 
 | How | Result |
 | --- | --- |
-| Toolbar **Explain** · `⌥⌘E` (`Ctrl+Alt+E` on Windows) | The plan of the statement at the cursor. A **Plan N** tab in the result pane (header `EXPLAIN done`); the drawer opens if closed and shows the analysis |
+| Top bar **EXPLAIN** · `⌥⌘E` (`Ctrl+Alt+E` on Windows) | The plan of the statement at the cursor. A **Plan N** tab in the result pane (header `EXPLAIN done`); the drawer opens if closed and shows the analysis |
 | Type `EXPLAIN …` in the editor and run it | A **Plan N** tab in the result pane (see "Typed EXPLAIN" below) |
 | **Execution plan** in session details | The plan that session is using now, in a new SQL tab ([Sessions](./sessions.md#the-plan-a-session-is-using-now)) |
 
-- The **Diagnostics** button in the top bar also opens the drawer (plans · sessions · deadlocks).
-- At the top of the drawer, **Run as** chooses **EXPLAIN** (plan only) or **EXPLAIN ANALYZE** (really runs — below), and **View** chooses the format where the engine has several. MySQL `EXPLAIN ANALYZE` is TREE format.
+- The top bar's **EXPLAIN** · **SESSION** · **DEADLOCK** buttons open the drawer on that tab. If that tab is open, they close it; if another tab is open, they switch. In a narrow window only the icons show.
+- **Run as** at the top of the drawer always starts at **EXPLAIN** (plan only). **EXPLAIN ANALYZE** (really runs — below) can be pressed only after you've seen that statement's EXPLAIN plan, and **View** chooses the format where the engine has several. MySQL `EXPLAIN ANALYZE` is TREE format.
 - `⌥⌘E` and typed EXPLAIN share the Plan tab numbering.
 
 ## Analysis
@@ -36,7 +36,7 @@ The **raw plan** comes out in the result pane exactly as the database returns it
 
 Pick an operation in the analysis and **its row in the result pane** and **its table and condition lines in the editor** are selected with it. Picking a row in the result pane selects the operation too.
 
-- The status line at the bottom of the drawer says what was picked — for example "Picked row 4 of Plan 2 in the results and o on line 12 in the editor."
+- The status line at the bottom of the drawer says what was picked — for example "Picked row 4 of Plan 2 in the results and orders on line 12 in the editor."
 - If it can't be found, the status line says why — "Not found in the editor — the node comes from a subquery or a view." · "The table format in the results has no row for this step — one row per table."
 - If you edit the text after getting the plan: "The editor changed since the plan was made — lines may not match." · **Run again**.
 
@@ -60,7 +60,7 @@ If a typed MySQL `EXPLAIN` is in table format (TRADITIONAL), the analysis runs i
 
 ## EXPLAIN ANALYZE — really runs
 
-**EXPLAIN ANALYZE** **runs the statement to the end** to show actual rows and time.
+**EXPLAIN ANALYZE** **runs the statement to the end** to show actual rows and time. That's why it turns on only after you've seen the plan with EXPLAIN — until then it's off with "See the plan with EXPLAIN first — ANALYZE actually runs the statement." A different statement goes back to EXPLAIN. An `EXPLAIN ANALYZE …` you type in the editor still runs as written.
 
 | Statement | Before it runs |
 | --- | --- |

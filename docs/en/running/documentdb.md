@@ -1,11 +1,11 @@
 ---
 title: Running DocumentDB
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Running DocumentDB
 
-> Applies to: 1.1.0 and later · Engine: DocumentDB
+> Applies to: 1.2.0 and later · Engine: DocumentDB
 
 A DocumentDB tab is a **mongosh shell**. Use MongoDB shell methods (`db.collection.find` · `insertOne` · `createCollection` · `db.getCollectionNames()` · `db.collection.drop()` …) and general JavaScript (variables · loops · functions · `print`) as they are.
 
@@ -29,6 +29,7 @@ The app turns methods into DocumentDB commands and sends them on the tab's conne
 - With several statements on one line (`use catalog; db.products.find()`), `⌘Enter` runs that line's statements **together** (from 1.1.1 — 1.1.0 ran only the last one).
 - An `else` · `catch` · `finally` at the start of a line belongs to the statement above.
 - `use <DB>` changes this tab's current database (also shown in the toolbar database box). `show dbs` · `show collections` work too.
+- To run a whole `.js` file without opening it in the editor, see [Run JS file](./js-file.md).
 
 ## One shell per tab — variables stay
 

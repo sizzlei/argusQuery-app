@@ -1,11 +1,11 @@
 ---
 title: Using Argus connections
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Using Argus connections
 
-> Applies to: 1.1.0 and later · Engine: all
+> Applies to: 1.2.0 and later · Engine: all
 
 Connect to the databases in the ARGUS section of [Argus integration mode](./integration-mode.md), switch account or endpoint, and set values used only on this computer.
 
@@ -44,13 +44,14 @@ Click the toolbar connection box for the connection's details (endpoint · accou
 
 ## Settings on this computer
 
-Values from Argus (engine · endpoints · port · account · password · environment label · service name) can't be changed. Instead there are three values you can override **on this computer only** — connection box **Settings on this computer…**, or right-click a row › **Connection info…**.
+Values from Argus (engine · endpoints · port · account · password · environment label · service name) can't be changed. Instead there are values you can override **on this computer only** — connection box **Settings on this computer…**, or right-click a row › **Connection info…**.
 
 | Field | Meaning |
 | --- | --- |
 | Default database | The database to use after connecting. MySQL runs `USE`; PostgreSQL connects to it (instead of the Argus value). **Oracle: default schema** (`ALTER SESSION SET CURRENT_SCHEMA`); **DocumentDB: first database** (the first `use` of a new tab) |
 | Open read-only | Same as [read-only](../connections/manual-connection.md#open-read-only) |
 | Connect timeout | Seconds |
+| Startup SQL | Settings statements to run each time a session opens (MySQL · PostgreSQL · Oracle) — [Startup SQL](../connections/startup-sql.md) |
 
 - Applies **from the next connection**. Fields that differ from Argus show **Differs from Argus** and **Reset**. To reset them all, **Restore settings**.
 - Syncing doesn't remove these settings, and they stay if the database drops out of the Argus list.

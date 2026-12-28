@@ -1,11 +1,11 @@
 ---
 title: DocumentDB 실행
-version: 1.1.0
+version: 1.2.0
 ---
 
 # DocumentDB 실행
 
-> 대상 버전: 1.1.0 이상 · 엔진: DocumentDB
+> 대상 버전: 1.2.0 이상 · 엔진: DocumentDB
 
 DocumentDB 탭은 **mongosh 셸**입니다. MongoDB 셸 메서드(`db.컬렉션.find` · `insertOne` · `createCollection` · `db.getCollectionNames()` · `db.컬렉션.drop()` …)와 일반 JavaScript(변수 · 반복 · 함수 · `print`)를 그대로 씁니다.
 
@@ -29,6 +29,8 @@ db.products.find({ category: "fruit" }).sort({ price: -1 }).limit(20)
 - 한 줄에 여러 문장을 쓰면(`use catalog; db.products.find()`) `⌘Enter`가 그 줄의 문장을 **함께** 실행합니다(1.1.1부터 — 1.1.0은 마지막 문장만 실행).
 - 줄 앞에 오는 `else` · `catch` · `finally`는 위 문장에 붙여 한 문장으로 봅니다.
 - `use <DB>`는 이 탭의 현재 DB를 바꿉니다(툴바 DB 상자에도 표시). `show dbs` · `show collections`도 됩니다.
+
+- 편집기에 열지 않고 `.js` 파일을 통째로 실행하려면 [JS 파일 실행](./js-file.md).
 
 ## 탭마다 셸 하나 — 변수가 남음
 

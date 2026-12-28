@@ -1,11 +1,11 @@
 ---
 title: Select, copy and cell detail
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Select, copy and cell detail
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 ## Select cells
 
@@ -27,7 +27,7 @@ Selected cells are tinted, and the current cell has an outline.
 | **Copy with column names** | `⇧⌘C` | `Ctrl+Shift+C` | TSV with the column names as the first line |
 | **Copy as** | Right-click · `Shift+F10` menu | Same | See the table below |
 
-The **Copy** button above the result opens the same menu. With no cells selected, it copies **everything fetched so far**.
+The **Copy ▾** button above the result opens the same menu. To make INSERT · UPDATE · DELETE statements in the editor, use **Copy as › As SQL** ([Selected rows as SQL](./rows-as-sql.md)). With no cells selected, it copies **everything fetched so far**.
 
 | Copy as | What you get |
 | --- | --- |

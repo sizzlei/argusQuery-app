@@ -1,11 +1,11 @@
 ---
 title: Run statements
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Run statements
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 ## What runs
 

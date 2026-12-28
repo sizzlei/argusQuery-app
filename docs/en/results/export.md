@@ -1,11 +1,11 @@
 ---
 title: Export results
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Export results
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 Write a result to a file, as **CSV** or **INSERT statements** (**insertMany statements** for DocumentDB). There are four ways to open the **Export result** dialog:
 

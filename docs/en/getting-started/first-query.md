@@ -1,11 +1,11 @@
 ---
 title: Run your first statement
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Run your first statement
 
-> Applies to: 1.1.0 and later · Engines: all
+> Applies to: 1.2.0 and later · Engines: all
 
 From adding a connection to seeing a result. The example uses a development MySQL database.
 
