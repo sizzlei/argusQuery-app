@@ -9,7 +9,40 @@ outline: [2, 2]
 
 What changed in each release, with its downloads. The newest is at the top. The same notes are on GitHub Releases.
 
-## v1.2.0 <Badge type="tip" text="Latest" /> {#v1.2.0}
+## v1.2.1 <Badge type="tip" text="Latest" /> {#v1.2.1}
+
+<p class="aq-rel-meta">2026-12-28 · Copying results with Korean text · max result tabs · update progress</p>
+
+<ReleaseDownloads tag="v1.2.1" />
+
+A patch that fixes three bugs in v1.2.0. Nothing new or changed otherwise.
+
+### Updating
+
+- Get it in Settings › Updates, or download it from [Releases](https://github.com/sizzlei/argusQuery-app/releases) and replace the app. Asset names and how to check them are the same as before ([Install](/en/getting-started/install)).
+- Your connections, settings, history, saved passwords and Argus sign-in stay.
+- The update progress fix below is done by the screen in v1.2.1, so this download (v1.2.0 → v1.2.1) still looks as before; it applies **from the next release on**.
+
+### Fixed
+
+- **macOS**: copying a result value with Korean text in it (for example a `SHOW CREATE TABLE` result whose `COMMENT` is in Korean) left the clipboard empty, so nothing pasted into the editor — values with Korean text now copy and paste. Cell `⌘C`, every format in **Copy ▾**, cell detail, copying errors and **Paste** in the Edit menu are all fixed. It happened only when the app was opened from Finder or the Dock.
+- Unless you changed Settings › Results › **Max result tabs**, only one result tab was actually kept (it followed the setting only after you changed it) — it now follows the setting (10 by default) from startup. For the same reason, until you touched Settings after starting the app, **Rows fetched first** didn't match the setting and favorites and recent connections weren't saved; that's fixed too.
+- While downloading a new release in Settings › Updates, the progress stayed at 0% until it finished — it now rises as the download goes (in MB when the size is unknown). When the download finishes, a **Restart** button appears in that row so you can press it right in Settings (before, it appeared behind the Settings window). Unsaved documents and uncommitted transactions are still asked about first.
+
+### Known issues
+
+- MySQL and PostgreSQL connections from Argus connect without TLS — databases that require encryption refuse them. MySQL, PostgreSQL and Oracle aren't yet tested against a real server over TLS.
+- macOS: the app isn't notarized by Apple — you need **Open Anyway** once.
+- Even in the English UI, some error messages made inside the app (for example, a failed update check) appear in Korean.
+- The idle transaction alert doesn't count transactions in DocumentDB sessions.
+- In execution-plan analysis, DocumentDB isn't linked to result documents (editor lines only), and for Oracle a `DBMS_XPLAN.DISPLAY` result you ran yourself can't find editor lines.
+- Oracle read-only works by the app not sending write statements, so writes inside functions and procedures aren't blocked.
+- PostgreSQL and Oracle deadlock records aren't fetched from the server — paste the server log to view them. DocumentDB doesn't support `executionStats` for update and delete (server limit).
+- Direct connections to a MongoDB server aren't tested yet (Amazon DocumentDB 5.0 is what was tested).
+
+[Install](/en/getting-started/install) · [Compatibility](/en/compatibility) · [Docs](/en/guide) · [Releases](/en/releases) · [Questions and bug reports](https://github.com/sizzlei/argusQuery-app/issues)
+
+## v1.2.0 {#v1.2.0}
 
 <p class="aq-rel-meta">2026-12-28 · Command palette · startup SQL · idle transactions · JS file runs</p>
 
